@@ -1,0 +1,3082 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>for you — استوديو هدية عيد ميلادك الفاخر</title>
+
+  <!-- خطوط عربية وتحريرية راقية: Amiri, Cairo, Tajawal, Aref Ruqaa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================================
+       متغيرات التصميم والألوان والخطوط والأطر والحركات
+       ========================================================================= */
+    :root {
+      --bg-primary: #fdf4f6;
+      --bg-secondary: #f9e8ed;
+      --card-surface: rgba(255, 255, 255, 0.91);
+      --card-border: rgba(225, 165, 182, 0.38);
+      --text-primary: #5e1b30;
+      --text-secondary: #9c5268;
+      --accent-primary: #c95b7a;
+      --accent-hover: #b34867;
+      --accent-soft: #fce8ee;
+      --envelope-body: #ebb9c7;
+      --envelope-flap: #e3a7b8;
+      --envelope-pocket: #f2c9d5;
+      --envelope-trim: #d4af37;
+      --seal-base: #c8748c;
+      --seal-rim: #b05c74;
+      --seal-highlight: #e39ab0;
+      --seal-emboss: #fff7fa;
+      --particle-color-1: #e89bb2;
+      --particle-color-2: #f4c2d0;
+      --particle-color-3: #d4af37;
+      --shadow-tint: rgba(145, 58, 84, 0.14);
+
+      /* متغيرات التخصيص الإضافية */
+      --ui-font-family: 'Cairo', 'Tajawal', sans-serif;
+      --card-backdrop: blur(14px);
+      --card-inner-ring: rgba(255, 255, 255, 0.65);
+      --anim-duration: 0.6s;
+      --anim-distance: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--ui-font-family);
+      color: var(--text-primary);
+      background: radial-gradient(circle at 18% 12%, var(--bg-secondary) 0%, var(--bg-primary) 58%, var(--bg-secondary) 100%);
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    .font-editorial {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    .font-calligraphic {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+    }
+
+    /* ملمس ورق قطني تحريري ناعم */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+
+    /* بطاقة المحتوى التحريرية وأنماط الإطار */
+    .luxury-card {
+      background: var(--card-surface);
+      backdrop-filter: var(--card-backdrop);
+      -webkit-backdrop-filter: var(--card-backdrop);
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 18px 42px -12px var(--shadow-tint),
+        0 4px 12px -2px rgba(0, 0, 0, 0.03),
+        inset 0 0 0 1px var(--card-inner-ring);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.35s ease;
+    }
+
+    .frame-mode-gold .luxury-card {
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      box-shadow:
+        0 20px 44px -12px var(--shadow-tint),
+        0 0 0 1px rgba(212, 175, 55, 0.24),
+        inset 0 0 0 1px rgba(255, 250, 235, 0.8);
+    }
+
+    .frame-mode-frosty .luxury-card {
+      background: rgba(255, 255, 255, 0.58);
+      --card-backdrop: blur(22px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 20px 46px -12px var(--shadow-tint),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    }
+
+    /* طبقة المؤثرات المتساقطة */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* =========================================================================
+       الظرف التفاعلي ثلاثي الأبعاد و6 تصاميم للظرف
+       ========================================================================= */
+    .envelope-stage {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 340px;
+      height: 224px;
+      margin: 0 auto;
+      position: relative;
+      user-select: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: var(--envelope-body);
+      box-shadow:
+        0 22px 44px -14px var(--shadow-tint),
+        0 8px 18px -6px rgba(0, 0, 0, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: visible;
+    }
+
+    .envelope-letter-card {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 10%;
+      height: 78%;
+      background: #fffdfb;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s, opacity 0.5s ease;
+    }
+
+    .envelope-wrapper.is-open .envelope-letter-card {
+      transform: translateY(-64px) scale(1.03);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 50%, rgba(0, 0, 0, 0.06) 100%);
+      z-index: 2;
+    }
+
+    .envelope-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+    }
+
+    .envelope-wrapper.is-open .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .env-style-classic .envelope-wrapper {
+      border-radius: 14px;
+    }
+
+    .env-style-royal .envelope-wrapper {
+      outline: 2px solid var(--envelope-trim);
+      outline-offset: -8px;
+      box-shadow:
+        0 24px 48px -12px var(--shadow-tint),
+        0 0 0 1px var(--envelope-trim);
+    }
+
+    .env-style-parisian .envelope-wrapper {
+      border-radius: 24px;
+    }
+    .env-style-parisian .envelope-pocket,
+    .env-style-parisian .envelope-svg-layer {
+      border-radius: 24px;
+    }
+
+    .env-style-velvet .envelope-wrapper {
+      box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 0.35),
+        0 22px 44px -12px var(--shadow-tint);
+      border: 6px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .env-style-vintage .envelope-wrapper {
+      border-radius: 8px;
+      padding: 6px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--accent-primary) 0px,
+        var(--accent-primary) 8px,
+        #fffaf5 8px,
+        #fffaf5 16px,
+        var(--envelope-trim) 16px,
+        var(--envelope-trim) 24px,
+        #fffaf5 24px,
+        #fffaf5 32px
+      );
+    }
+    .env-style-vintage .envelope-inner-bg {
+      position: absolute;
+      inset: 6px;
+      background: var(--envelope-body);
+      border-radius: 4px;
+      z-index: 0;
+    }
+
+    .env-style-vellum .envelope-wrapper {
+      background: rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 20px 45px -12px var(--shadow-tint),
+        inset 0 0 24px rgba(255, 255, 255, 0.45);
+    }
+
+    /* =========================================================================
+       ختم الشمع الواقعي ثلاثي الأبعاد
+       ========================================================================= */
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, var(--seal-highlight) 0%, var(--seal-base) 58%, var(--seal-rim) 100%);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.24),
+        0 2px 5px rgba(0, 0, 0, 0.16),
+        inset 0 2px 4px rgba(255, 255, 255, 0.56),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.26);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease, box-shadow 0.3s ease;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.14);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -52%) scale(1.07);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -48%) scale(0.96);
+    }
+
+    .envelope-wrapper.is-open .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -85%) scale(0.65) rotate(18deg);
+      pointer-events: none;
+    }
+
+    @keyframes sealGentlePulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 18px rgba(0, 0, 0, 0.24),
+          0 0 0 0 rgba(201, 91, 122, 0.35),
+          inset 0 2px 4px rgba(255, 255, 255, 0.56);
+      }
+      50% {
+        box-shadow:
+          0 10px 22px rgba(0, 0, 0, 0.26),
+          0 0 0 10px rgba(201, 91, 122, 0),
+          inset 0 2px 4px rgba(255, 255, 255, 0.56);
+      }
+    }
+
+    .seal-pulse {
+      animation: sealGentlePulse 2.4s infinite ease-in-out;
+    }
+
+    /* =========================================================================
+       كومة 5 صور تفاعلية (سحب أو نقر أو أزرار)
+       ========================================================================= */
+    .photo-stack-container {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 390px;
+      margin: 0 auto;
+      touch-action: pan-y;
+    }
+
+    .photo-stack-card {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      padding: 10px 10px 38px 10px;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      cursor: grab;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    .photo-stack-card:active {
+      cursor: grabbing;
+    }
+
+    .photo-stack-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+      pointer-events: none;
+      display: block;
+    }
+
+    .photo-stack-card.swiping-out {
+      transform: translateY(-120%) rotate(-8deg) scale(0.95) !important;
+      opacity: 0 !important;
+    }
+
+    /* أشرطة المؤشر الموسيقي */
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: currentColor;
+      transition: height 0.2s ease;
+    }
+    .is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out 0.3s; }
+
+    .studio-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: rgba(156, 82, 104, 0.28);
+      border-radius: 99px;
+    }
+
+    /* أنماط حركة الدخول */
+    .screen-section {
+      transition: opacity var(--anim-duration) ease, transform var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-hidden {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      transform: translateY(var(--anim-distance));
+    }
+
+    .anim-style-fade.screen-hidden {
+      transform: translateY(0) scale(0.985);
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.38s ease-in-out;
+    }
+  </style>
+</head>
+<body class="paper-grain selection:bg-pink-200 selection:text-pink-950">
+
+  <!-- كانفاس المؤثرات المتساقطة -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- زر فتح لوحة التخصيص العائم -->
+  <button
+    id="openStudioBtn"
+    type="button"
+    aria-label="لوحة التخصيص"
+    class="fixed top-4 left-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+    style="background: var(--card-surface); color: var(--text-primary); border: 1px solid var(--card-border); backdrop-filter: blur(12px);"
+  >
+    <span>لوحة التخصيص</span>
+    <span class="text-base leading-none">✨</span>
+  </button>
+
+  <!-- =========================================================================
+       لوحة التخصيص المنزلقة (4 تبويبات متكاملة + مبدّل الشاشات + نسخ وتطبيق)
+       ========================================================================= -->
+  <div
+    id="studioBackdrop"
+    class="fixed inset-0 z-50 bg-black/35 opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <aside
+    id="studioDrawer"
+    aria-label="لوحة التخصيص الفاخرة"
+    class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-[425px] bg-white/95 text-slate-800 shadow-2xl border-r border-rose-100 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    style="backdrop-filter: blur(20px);"
+  >
+    <!-- رأس اللوحة -->
+    <div class="px-5 py-3.5 border-b border-rose-100 flex items-center justify-between bg-gradient-to-l from-rose-50/90 to-white">
+      <div>
+        <h2 class="font-bold text-base text-rose-950 flex items-center gap-1.5">
+          <span>لوحة التخصيص</span>
+          <span>🖋️</span>
+        </h2>
+        <p class="text-[11px] text-rose-700/80">ختم حرف E الخطي + تحرير مباشر + نسخ وتطبيق فوري</p>
+      </div>
+      <button
+        id="closeStudioBtn"
+        type="button"
+        class="w-8 h-8 rounded-full bg-rose-100/80 hover:bg-rose-200/80 text-rose-900 flex items-center justify-center font-bold transition"
+        aria-label="إغلاق لوحة التخصيص"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- مبدّل معاينة الشاشات الثلاث -->
+    <div class="px-4 py-2 bg-rose-50/70 border-b border-rose-100">
+      <div class="text-[11px] font-bold text-rose-900 mb-1.5">معاينة فورية للشاشات:</div>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-preview-screen="password" class="screen-switch-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-rose-900 border border-rose-200 shadow-2xs transition">
+          شاشة كلمة السر
+        </button>
+        <button type="button" data-preview-screen="envelope" class="screen-switch-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-rose-900 border border-rose-200 shadow-2xs transition">
+          الظرف والختم
+        </button>
+        <button type="button" data-preview-screen="celebration" class="screen-switch-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-rose-900 border border-rose-200 shadow-2xs transition">
+          صفحة الهدية
+        </button>
+      </div>
+    </div>
+
+    <!-- تبويبات لوحة التخصيص الأربعة -->
+    <div class="grid grid-cols-4 border-b border-rose-100 bg-white text-[11px] font-bold">
+      <button type="button" data-studio-tab="colors" class="studio-tab-btn py-2.5 px-1 text-rose-700 border-b-2 border-rose-600 bg-rose-50/40">
+        الألوان
+      </button>
+      <button type="button" data-studio-tab="effects" class="studio-tab-btn py-2.5 px-1 text-slate-500 border-b-2 border-transparent hover:text-rose-700">
+        المؤثرات
+      </button>
+      <button type="button" data-studio-tab="envelopes-seals" class="studio-tab-btn py-2.5 px-1 text-slate-500 border-b-2 border-transparent hover:text-rose-700">
+        الظروف والأختام
+      </button>
+      <button type="button" data-studio-tab="content-extra" class="studio-tab-btn py-2.5 px-1 text-slate-500 border-b-2 border-transparent hover:text-rose-700">
+        المحتوى وإضافية
+      </button>
+    </div>
+
+    <!-- محتوى التبويبات -->
+    <div class="flex-1 overflow-y-auto studio-scroll p-4 space-y-5">
+
+      <!-- 1. تبويب الألوان -->
+      <div id="tab-colors" class="studio-panel space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-2">اختاري لوحة ألوان فاخرة جاهزة (8 لوحات):</label>
+          <div id="paletteGrid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-rose-100">
+          <div class="text-xs font-bold text-slate-800 mb-2.5">تخصيص دقيق لكل عنصر:</div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <span class="font-semibold text-slate-700">الخلفية</span>
+              <input type="color" id="pickerBg" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <span class="font-semibold text-slate-700">الظرف</span>
+              <input type="color" id="pickerEnvelope" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <span class="font-semibold text-slate-700">الختم</span>
+              <input type="color" id="pickerSeal" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <span class="font-semibold text-slate-700">البطاقات</span>
+              <input type="color" id="pickerCard" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <span class="font-semibold text-slate-700">اللمسات</span>
+              <input type="color" id="pickerAccent" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <span class="font-semibold text-slate-700">النصوص</span>
+              <input type="color" id="pickerText" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. تبويب المؤثرات المتساقطة -->
+      <div id="tab-effects" class="studio-panel hidden space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-2">اختاري شكل المؤثرات المتساقطة (7 أنماط):</label>
+          <div id="effectsGrid" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-rose-100 space-y-3">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>كثافة المؤثرات</span>
+              <span id="densityLabel" class="text-rose-700 font-bold">متوسطة</span>
+            </div>
+            <input type="range" id="densitySlider" min="10" max="65" value="28" class="w-full accent-rose-600 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>سرعة الحركة</span>
+              <span id="speedLabel" class="text-rose-700 font-bold">هادئة</span>
+            </div>
+            <input type="range" id="speedSlider" min="0.4" max="2.0" step="0.1" value="1.0" class="w-full accent-rose-600 cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. تبويب الظروف والأختام -->
+      <div id="tab-envelopes-seals" class="studio-panel hidden space-y-5">
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold text-slate-800">تصاميم الظرف (6 أنماط):</label>
+          <div id="envelopesGrid" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-rose-100 space-y-2.5">
+          <label class="block text-xs font-bold text-slate-800">الأختام الشمعية (ختم حرف E الخطي الراقي افتراضي + 5 أنماط):</label>
+          <div id="sealsGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 4. تبويب المحتوى وإضافية -->
+      <div id="tab-content-extra" class="studio-panel hidden space-y-4">
+        <div>
+          <label for="editPasswordInput" class="block text-[11px] font-bold text-slate-800 mb-1">كلمة سر الدخول:</label>
+          <input
+            type="text"
+            id="editPasswordInput"
+            dir="ltr"
+            class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-rose-400"
+          />
+        </div>
+
+        <div>
+          <label for="editRecipientTitleInput" class="block text-[11px] font-bold text-slate-800 mb-1">عنوان رسالة التهنئة:</label>
+          <input
+            type="text"
+            id="editRecipientTitleInput"
+            class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-rose-400"
+          />
+        </div>
+
+        <div>
+          <label for="editEnvelopePhraseInput" class="block text-[11px] font-bold text-slate-800 mb-1">عبارة البطاقة داخل الظرف:</label>
+          <input
+            type="text"
+            id="editEnvelopePhraseInput"
+            class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-rose-400"
+          />
+        </div>
+
+        <div>
+          <label for="editLetterBodyTextarea" class="block text-[11px] font-bold text-slate-800 mb-1">فقرات رسالة عيد الميلاد (كل سطر فقرة):</label>
+          <textarea
+            id="editLetterBodyTextarea"
+            rows="4"
+            class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs font-medium text-slate-800 leading-relaxed focus:outline-none focus:border-rose-400"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="editStartDateInput" class="block text-[11px] font-bold text-slate-800 mb-1">تاريخ بداية الصداقة (للعداد الحي):</label>
+          <input
+            type="date"
+            id="editStartDateInput"
+            class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-rose-400"
+          />
+        </div>
+
+        <!-- خيار تعديل الموسيقى برابط صوتي مباشر -->
+        <div class="pt-3 border-t border-rose-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="editCustomMusicUrlInput" class="block text-[11px] font-bold text-slate-800">
+              موسيقى مخصصة برابط مباشر (MP3 / OGG / WAV):
+            </label>
+            <button
+              type="button"
+              id="testCustomMusicBtn"
+              class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 transition"
+            >
+              تجربة الرابط
+            </button>
+          </div>
+          <input
+            type="text"
+            id="editCustomMusicTitleInput"
+            placeholder="اسم المقطوعة المخصصة (اختياري، مثلاً: أغنيتنا المفضلة)"
+            class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-rose-400"
+          />
+          <input
+            type="url"
+            id="editCustomMusicUrlInput"
+            dir="ltr"
+            placeholder="https://example.com/birthday-song.mp3"
+            class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs font-mono text-slate-800 focus:outline-none focus:border-rose-400"
+          />
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="useCustomMusicTrackCheckbox" class="w-3.5 h-3.5 accent-rose-600 rounded cursor-pointer" />
+              <span>تفعيل المقطوعة المخصصة في الشريط والمشغل</span>
+            </label>
+            <button
+              type="button"
+              id="clearCustomMusicBtn"
+              class="text-[11px] font-semibold text-slate-500 hover:text-rose-700 underline"
+            >
+              مسح الرابط
+            </button>
+          </div>
+          <p id="customMusicStatusMsg" class="hidden text-[11px] font-bold rounded-lg px-2.5 py-1.5"></p>
+        </div>
+
+        <!-- تعديل تعليقات وروابط الصور الخمس -->
+        <div class="pt-2 border-t border-rose-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-800">تعليقات وروابط كومة الصور (5 صور):</span>
+            <button type="button" id="applyPhotoCaptionsBtn" class="text-[11px] font-bold text-rose-700 hover:underline">
+              تحديث الكومة
+            </button>
+          </div>
+          <div id="photoEditorInputs" class="space-y-1.5"></div>
+        </div>
+
+        <!-- تعديل الأمنيات والمحطات -->
+        <div class="pt-2 border-t border-rose-100 space-y-2">
+          <span class="block text-[11px] font-bold text-slate-800">الأمنيات والمحطات (العنوان والنص):</span>
+          <div id="milestoneEditorInputs" class="space-y-2"></div>
+        </div>
+
+        <!-- نمط الخط العربي -->
+        <div class="pt-3 border-t border-rose-100">
+          <label class="block text-xs font-bold text-slate-800 mb-1.5">نمط الخط العربي:</label>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button type="button" data-font-mode="cairo" class="extra-font-btn p-2 rounded-xl border text-right text-xs font-bold bg-rose-50 border-rose-500 text-rose-950 transition">
+              خط عصري أنيق (Cairo)
+            </button>
+            <button type="button" data-font-mode="amiri" class="extra-font-btn p-2 rounded-xl border text-right text-xs font-semibold bg-white border-slate-200 text-slate-700 transition">
+              خط تحريري كلاسيكي (Amiri)
+            </button>
+            <button type="button" data-font-mode="tajawal" class="extra-font-btn p-2 rounded-xl border text-right text-xs font-semibold bg-white border-slate-200 text-slate-700 transition">
+              خط رومانسي ناعم (Tajawal)
+            </button>
+          </div>
+        </div>
+
+        <!-- طابع إطار البطاقات -->
+        <div class="pt-3 border-t border-rose-100">
+          <label class="block text-xs font-bold text-slate-800 mb-1.5">طابع سطح البطاقات:</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-frame-mode="classic" class="extra-frame-btn py-2 px-1.5 rounded-xl border text-[11px] font-bold bg-rose-50 border-rose-500 text-rose-950 transition">
+              عاجي ناعم
+            </button>
+            <button type="button" data-frame-mode="gold" class="extra-frame-btn py-2 px-1.5 rounded-xl border text-[11px] font-semibold bg-white border-slate-200 text-slate-700 transition">
+              إطار ذهبي
+            </button>
+            <button type="button" data-frame-mode="frosty" class="extra-frame-btn py-2 px-1.5 rounded-xl border text-[11px] font-semibold bg-white border-slate-200 text-slate-700 transition">
+              زجاجي ضبابي
+            </button>
+          </div>
+        </div>
+
+        <!-- حركة دخول الشاشات -->
+        <div class="pt-3 border-t border-rose-100">
+          <label class="block text-xs font-bold text-slate-800 mb-1.5">حركة انتقال الشاشات:</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-anim-mode="smooth" class="extra-anim-btn py-2 px-1.5 rounded-xl border text-[11px] font-bold bg-rose-50 border-rose-500 text-rose-950 transition">
+              انسياب ناعم
+            </button>
+            <button type="button" data-anim-mode="fade" class="extra-anim-btn py-2 px-1.5 rounded-xl border text-[11px] font-semibold bg-white border-slate-200 text-slate-700 transition">
+              تلاشي راقٍ
+            </button>
+            <button type="button" data-anim-mode="stagger" class="extra-anim-btn py-2 px-1.5 rounded-xl border text-[11px] font-semibold bg-white border-slate-200 text-slate-700 transition">
+              ظهور متدرج
+            </button>
+          </div>
+        </div>
+
+        <!-- إظهار وإخفاء الأقسام -->
+        <div class="pt-3 border-t border-rose-100 space-y-2">
+          <label class="block text-xs font-bold text-slate-800">إظهار وإخفاء العناصر والأقسام:</label>
+          <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 cursor-pointer">
+            <span>إظهار عداد الثواني الحي</span>
+            <input type="checkbox" id="toggleSecondsCheckbox" checked class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 cursor-pointer">
+            <span>إظهار قسم عداد صداقتنا</span>
+            <input type="checkbox" id="toggleCounterCheckbox" checked class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 cursor-pointer">
+            <span>إظهار قسم أمنيات ومحطات</span>
+            <input type="checkbox" id="toggleTimelineCheckbox" checked class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 cursor-pointer">
+            <span>إظهار شريط الموسيقى السفلي</span>
+            <input type="checkbox" id="toggleAudioBarCheckbox" checked class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- استيراد / تطبيق كود التعديلات المنسوخ -->
+        <div class="pt-3 border-t border-rose-100 space-y-2">
+          <label for="importPatchTextarea" class="block text-xs font-bold text-slate-800">
+            لصق وتطبيق كود التعديلات (GIFT_PATCH أو JSON):
+          </label>
+          <textarea
+            id="importPatchTextarea"
+            rows="4"
+            dir="ltr"
+            placeholder='الصقي هنا النص المنسوخ أو كود GIFT_PATCH / JSON ثم اضغطي تطبيق...'
+            class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-rose-50/30 text-[11px] font-mono text-slate-800 focus:outline-none focus:border-rose-500"
+          ></textarea>
+          <button
+            id="applyImportedPatchBtn"
+            type="button"
+            class="w-full py-2 px-3 rounded-xl bg-rose-900 hover:bg-rose-950 text-white text-xs font-bold shadow-sm transition active:scale-98"
+          >
+            تطبيق التعديلات الملصقة على الصفحة الآن
+          </button>
+          <p id="importStatusMsg" class="hidden text-[11px] font-bold rounded-lg px-2.5 py-1.5"></p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- تذييل اللوحة: نسخ التعديلات والاختيارات -->
+    <div class="p-3.5 border-t border-rose-100 bg-rose-50/70 space-y-2">
+      <div id="copyToast" class="hidden text-center text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 py-1.5 px-3 rounded-lg">
+        تم نسخ الملخص وكود GIFT_PATCH بنجاح! يمكنك لصقه وتطبيقه فوراً ✨
+      </div>
+      <button
+        id="copySelectionsBtn"
+        type="button"
+        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 transition active:scale-98"
+      >
+        <span>نسخ التعديلات والاختيارات</span>
+        <span>📋</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       الحاوية الرئيسية للتطبيق
+       ========================================================================= -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10">
+
+    <!-- =======================================================================
+         المرحلة 1: شاشة كلمة السر فقط
+         ======================================================================= -->
+    <section id="screen-password" class="screen-section w-full max-w-[400px] mx-auto">
+      <div class="luxury-card rounded-[28px] p-7 sm:p-8 text-center">
+        <p dir="ltr" class="font-editorial italic text-4xl sm:text-[42px] tracking-wide mb-1" style="color: var(--accent-primary);">
+          for you
+        </p>
+        <p class="text-sm font-medium mb-6" style="color: var(--text-secondary);">
+          هدية عيد ميلادك الخاصة يا أغلى صديقة
+        </p>
+
+        <!-- معاينة مصغرة للظرف وختم حرف E الخطي -->
+        <div class="w-44 h-28 mx-auto mb-6 relative rounded-xl shadow-md overflow-hidden" style="background: var(--envelope-body); border: 1px solid var(--card-border);">
+          <svg viewBox="0 0 200 120" class="w-full h-full" preserveAspectRatio="none">
+            <polygon points="0,0 100,66 200,0" fill="var(--envelope-flap)" />
+            <polygon points="0,120 100,56 200,120" fill="var(--envelope-pocket)" opacity="0.75" />
+          </svg>
+          <div
+            class="w-10 h-10 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center shadow"
+            style="background: radial-gradient(circle at 30% 30%, var(--seal-highlight), var(--seal-base));"
+          >
+            <svg id="passwordPreviewSealSvg" class="w-7 h-7" viewBox="0 0 48 48"></svg>
+          </div>
+        </div>
+
+        <!-- نموذج كلمة السر فقط -->
+        <form id="passwordForm" class="space-y-3" novalidate>
+          <div
+            id="passwordInputBox"
+            class="flex items-center rounded-full p-1.5 transition-all"
+            style="background: var(--bg-primary); border: 1.5px solid var(--card-border);"
+          >
+            <input
+              id="passwordInput"
+              type="password"
+              dir="ltr"
+              autocomplete="off"
+              placeholder="for you"
+              aria-label="كلمة السر"
+              class="flex-1 bg-transparent px-4 py-2 text-center text-sm font-semibold focus:outline-none"
+              style="color: var(--text-primary);"
+            />
+            <button
+              type="submit"
+              aria-label="فتح الهدية"
+              class="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-md transition-transform hover:scale-105 active:scale-95 shrink-0"
+              style="background: var(--accent-primary);"
+            >
+              <span class="text-base leading-none">←</span>
+            </button>
+          </div>
+
+          <p id="passwordErrorMsg" class="hidden text-xs font-bold text-rose-600">
+            كلمة السر غير صحيحة.. جربي كلمة السر المعتمدة
+          </p>
+
+          <p class="text-[11px] opacity-80" style="color: var(--text-secondary);">
+          تلميح كلمة السر: <span id="passwordHintValue" dir="ltr" class="font-bold">ENO</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+    <!-- =======================================================================
+         المرحلة 2: الظرف التفاعلي وختم الشمع
+         ======================================================================= -->
+    <section id="screen-envelope" class="screen-section screen-hidden w-full max-w-[420px] mx-auto text-center">
+      <div class="mb-7">
+        <h1 class="font-editorial text-5xl sm:text-[54px] font-bold mb-1.5" style="color: var(--text-primary);">
+          لك
+        </h1>
+        <p class="text-sm sm:text-base font-medium" style="color: var(--text-secondary);">
+          كل عام وأنتِ أجمل ما في أيامي يا صديقتي
+        </p>
+      </div>
+
+      <!-- الظرف ثلاثي الأبعاد -->
+      <div id="envelopeStage" class="envelope-stage env-style-classic mb-8">
+        <div id="envelopeWrapper" class="envelope-wrapper">
+          <div class="envelope-inner-bg"></div>
+
+          <!-- البطاقة الصاعدة من داخل الظرف -->
+          <div class="envelope-letter-card">
+            <span class="text-xs font-bold tracking-wider mb-1" style="color: var(--accent-primary);">هدية عيد ميلادك 🎂</span>
+            <p id="envelopeCardPhrase" class="font-editorial text-lg font-bold leading-snug" style="color: var(--text-primary);">
+              عيد ميلاد سعيد يا أغلى صديقة ✨
+            </p>
+          </div>
+
+          <!-- طبقة الجيب الأمامي -->
+          <div class="envelope-pocket">
+            <svg id="envelopePocketSvg" class="envelope-svg-layer" viewBox="0 0 340 224" preserveAspectRatio="none"></svg>
+          </div>
+
+          <!-- غطاء الظرف المتحرك -->
+          <div class="envelope-top-flap">
+            <svg id="envelopeFlapSvg" class="w-full h-full" viewBox="0 0 340 140" preserveAspectRatio="none"></svg>
+          </div>
+
+          <!-- ختم الشمع التفاعلي -->
+          <button
+            id="waxSealBtn"
+            type="button"
+            aria-label="انقر على الختم لفتح الرسالة"
+            class="wax-seal-btn seal-pulse"
+          >
+            <svg id="waxSealIconSvg" class="w-11 h-11 drop-shadow-xs" viewBox="0 0 48 48"></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="font-editorial text-xl font-bold tracking-wide animate-pulse" style="color: var(--accent-primary);">
+        انقر على الختم
+      </p>
+      <p class="text-xs mt-1.5 opacity-80" style="color: var(--text-secondary);">
+        اضغطي على ختم حرف E لفتح رسالة عيد ميلادك وتشغيل الموسيقى
+      </p>
+    </section>
+
+    <!-- =======================================================================
+         المرحلة 3: صفحة التهنئة والصور والعداد والأمنيات والمحطات
+         ======================================================================= -->
+    <section id="screen-celebration" class="screen-section screen-hidden w-full max-w-[460px] mx-auto pb-28 space-y-7">
+
+      <!-- شارة عيد الميلاد العلوية -->
+      <div class="text-center pt-2">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold shadow-2xs"
+          style="background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--card-border);"
+        >
+          <span>🎂</span>
+          <span>كل عام وأنتِ بخير يا صديقتي الغالية</span>
+          <span>✨</span>
+        </span>
+      </div>
+
+      <!-- 1. رسالة التهنئة لصديقة فتاة -->
+      <article class="luxury-card rounded-[28px] p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="w-11 h-11 mx-auto mb-3 rounded-full flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-primary);">
+          <span class="font-calligraphic font-bold text-2xl leading-none">E</span>
+        </div>
+
+        <h2 id="letterHeadingTitle" class="font-editorial text-3xl sm:text-[34px] font-bold mb-4" style="color: var(--text-primary);">
+          صديقتي المفضلة
+        </h2>
+
+        <div id="birthdayLetterBody" class="space-y-3.5 text-sm sm:text-[15px] leading-[1.95] font-medium" style="color: var(--text-primary);"></div>
+
+        <div class="mt-6 pt-4 border-t" style="border-color: var(--card-border);">
+          <p class="font-editorial italic text-xl font-bold" style="color: var(--accent-primary);">
+            دمتِ لي أختاً ورفيقة عمر لا تُعوض ♥
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. كومة 5 صور تفاعلية ("صورنا") -->
+      <article class="luxury-card rounded-[28px] p-6 sm:p-7 text-center">
+        <h2 class="font-editorial text-3xl font-bold mb-1" style="color: var(--text-primary);">
+          صورنا 😍
+        </h2>
+        <p class="text-xs mb-6" style="color: var(--text-secondary);">
+          اسحبي الصورة أو انقري عليها للتنقل بين ذكرياتنا
+        </p>
+
+        <div id="photoStackContainer" class="photo-stack-container"></div>
+
+        <div class="mt-5 flex items-center justify-center gap-4">
+          <button
+            id="prevPhotoBtn"
+            type="button"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition hover:scale-105 active:scale-95"
+            style="background: var(--accent-soft); color: var(--accent-primary);"
+            aria-label="الصورة السابقة"
+          >
+            →
+          </button>
+          <span id="photoCounterLabel" class="text-xs font-bold tracking-widest px-3 py-1 rounded-full" style="background: var(--bg-primary); color: var(--text-secondary);">
+            1 / 5
+          </span>
+          <button
+            id="nextPhotoBtn"
+            type="button"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition hover:scale-105 active:scale-95"
+            style="background: var(--accent-soft); color: var(--accent-primary);"
+            aria-label="الصورة التالية"
+          >
+            ←
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. عداد صداقتنا الحي -->
+      <article id="counterSectionCard" class="luxury-card rounded-[28px] p-6 sm:p-7 text-center">
+        <div class="w-10 h-10 mx-auto mb-2 rounded-full flex items-center justify-center shadow-xs" style="background: var(--seal-base); color: var(--seal-emboss);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <h2 class="font-editorial text-3xl font-bold mb-4" style="color: var(--text-primary);">
+          صداقتنا
+        </h2>
+
+        <div id="counterBoxesGrid" class="grid grid-cols-4 gap-2 sm:gap-2.5 mb-4">
+          <div class="rounded-2xl py-3 px-1 shadow-2xs" style="background: var(--bg-primary); border: 1px solid var(--card-border);">
+            <div id="countDays" class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--accent-primary);">0</div>
+            <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-secondary);">أيام</div>
+          </div>
+          <div class="rounded-2xl py-3 px-1 shadow-2xs" style="background: var(--bg-primary); border: 1px solid var(--card-border);">
+            <div id="countHours" class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--accent-primary);">0</div>
+            <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-secondary);">ساعات</div>
+          </div>
+          <div class="rounded-2xl py-3 px-1 shadow-2xs" style="background: var(--bg-primary); border: 1px solid var(--card-border);">
+            <div id="countMinutes" class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--accent-primary);">0</div>
+            <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-secondary);">دقائق</div>
+          </div>
+          <div id="secondsBoxCell" class="rounded-2xl py-3 px-1 shadow-2xs" style="background: var(--bg-primary); border: 1px solid var(--card-border);">
+            <div id="countSeconds" class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--accent-primary);">0</div>
+            <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-secondary);">ثواني</div>
+          </div>
+        </div>
+
+        <p id="friendshipSinceText" class="text-xs font-bold mb-1" style="color: var(--text-primary);">
+        منذ ٢٧ نوفمبر ٢٠٢٦
+      </p>
+      <p class="text-xs" style="color: var(--text-secondary);">
+        وكل ثانية تمر وصداقتنا تكبر وتزيد حلاوة ♥
+      </p>
+    </article>
+
+      <!-- 4. أمنيات ومحطات عيد الميلاد -->
+      <article id="timelineSectionCard" class="luxury-card rounded-[28px] p-6 sm:p-7">
+        <div class="text-center mb-6">
+          <h2 class="font-editorial text-3xl font-bold mb-1" style="color: var(--text-primary);">
+            أمنيات ومحطات
+          </h2>
+          <p class="text-xs" style="color: var(--text-secondary);">
+            أمنيات صادقة لعامكِ الجديد ومحطات جميلة في صداقتنا
+          </p>
+        </div>
+
+        <div id="milestonesTimeline" class="relative pr-8 space-y-5">
+          <div class="absolute top-2 bottom-2 right-[13px] w-[2px] rounded-full" style="background: var(--card-border);"></div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t text-center space-y-4" style="border-color: var(--card-border);">
+          <p class="font-editorial text-2xl font-bold" style="color: var(--accent-primary);">
+            كل عام وأنتِ بخير يا أغلى صديقة ♥
+          </p>
+          <button
+            id="replayBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow-xs"
+            style="background: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--card-border);"
+          >
+            <span>اقرأه مرة أخرى</span>
+            <span class="text-sm">↺</span>
+          </button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       شريط التحكم بالمقطوعتين ("لحن يوم ميلادك" و"العندليب يوصفك")
+       ========================================================================= -->
+  <div
+    id="audioControllerBar"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-[430px] rounded-full px-3 py-2 shadow-xl flex items-center justify-between gap-2 transition-all duration-300"
+    style="background: var(--card-surface); border: 1px solid var(--card-border); backdrop-filter: blur(16px);"
+  >
+    <button
+      id="audioPlayPauseBtn"
+      type="button"
+      class="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm transition-transform hover:scale-105 active:scale-95"
+      style="background: var(--accent-primary);"
+      aria-label="تشغيل أو إيقاف الموسيقى"
+    >
+      <span id="audioPlayIcon" class="text-xs font-bold">▶</span>
+    </button>
+
+    <div class="flex-1 flex items-center gap-1.5">
+      <button
+        type="button"
+        data-track-index="0"
+        class="track-pill-btn flex-1 py-1.5 px-2.5 rounded-full text-[11px] font-bold truncate transition flex items-center justify-center gap-1.5"
+      >
+        <span class="eq-bars flex items-end gap-[2px] h-3">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span>لحن يوم ميلادك</span>
+      </button>
+
+      <button
+        type="button"
+        data-track-index="1"
+        class="track-pill-btn flex-1 py-1.5 px-2.5 rounded-full text-[11px] font-bold truncate transition flex items-center justify-center gap-1.5"
+      >
+        <span class="eq-bars flex items-end gap-[2px] h-3">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span>العندليب يوصفك</span>
+      </button>
+
+      <button
+        type="button"
+        id="customTrackPillBtn"
+        data-track-index="2"
+        class="track-pill-btn hidden flex-1 py-1.5 px-2.5 rounded-full text-[11px] font-bold truncate transition flex items-center justify-center gap-1.5"
+      >
+        <span class="eq-bars flex items-end gap-[2px] h-3">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span id="customTrackPillLabel">مقطوعتي</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       مولّد صور محلي بديل (SVG Data URI) لضمان عدم تعطل أي صورة خارجية أبداً
+       ========================================================================= */
+    function makeFallbackArtwork(caption, accentHex, bgHex, textHex) {
+      const safeCaption = String(caption || "ذكرى جميلة").slice(0, 34);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgHex}" />
+              <stop offset="100%" stop-color="${accentHex}" stop-opacity="0.28" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#g1)" />
+          <rect x="34" y="34" width="532" height="682" rx="28" fill="none" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="2" />
+          <circle cx="300" cy="310" r="92" fill="${accentHex}" fill-opacity="0.14" />
+          <text x="300" y="336" text-anchor="middle" font-family="serif" font-size="82" fill="${accentHex}">E</text>
+          <text x="300" y="455" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="${textHex}">${safeCaption}</text>
+          <text x="300" y="498" text-anchor="middle" font-family="sans-serif" font-size="16" fill="${textHex}" opacity="0.7">كل عام وأنتِ أجمل صديقة</text>
+        </svg>
+      `.trim();
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    /* =========================================================================
+       إعدادات الهدية والرسالة والصور والأمنيات والمحطات (قابلة للتحرير والاستيراد)
+       ========================================================================= */
+    const GIFT_CONFIG = {
+      password: "ENO",
+      recipientTitle: "صديقتي المفضلة",
+      envelopeCardPhrase: "عيد ميلاد سعيد يا أغلى صديقة ✨",
+      friendshipStartDate: "2026-11-27T00:00:00",
+      friendshipSinceLabel: "منذ ٢٧ نوفمبر ٢٠٢٦",
+      customMusicUrl: "",
+      customMusicTitle: "مقطوعتي المخصصة",
+      useCustomMusicTrack: false,
+      letterParagraphs: [
+        "في يوم ميلادكِ، أردتُ أن أهديكِ مساحة دافئة تشبه نقاء قلبكِ ولطف حضوركِ. أنتِ لستِ مجرد صديقة عابرة في أيامي، بل أنتِ الأمان والضحكة الصادقة التي تهوّن كل تعب.",
+        "كل عام وأنتِ بخير، كل عام وأحلامكِ أقرب، وقلبكِ مطمئن وسعيد. أتمنى لكِ عاماً جديداً مليئاً بالنجاحات الجميلة، واللحظات التي تشبه بريق عينيكِ حين تفرحين.",
+        "شكراً لأنكِ دائماً بجانبي، وشكراً لكل ذكرى صنعناها معاً وستبقى محفورة في القلب للأبد."
+      ],
+      photos: [
+        {
+          url: "https://videotourl.com/images/1795799778604-436276e7-2bfa-484b-9779-3dde26c1fdcc.jpg",
+          caption: "ضحكتنا التي لا تنتهي ✨"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80",
+          caption: "أجمل أوقاتنا معاً 🌸"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80",
+          caption: "ذكرى دافئة في القلب 🤍"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=80",
+          caption: "لحظة تشبه جمال روحك 🌷"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+          caption: "كل عام وأنتِ أجمل 🎂"
+        }
+      ],
+      milestones: [
+        {
+          date: "أمنيتي لكِ هذا العام",
+          title: "سعادة لا تغادر قلبكِ",
+          text: "أتمنى أن يحمل لكِ هذا العام كل ما تمنيته سراً، وأن يفتح الله لكِ أبواب الفرح والرضا في كل خطوة."
+        },
+        {
+          date: "بداية صداقتنا الجميلة",
+          title: "أول لقاء وضحكة صادقة",
+          text: "منذ اللحظة الأولى شعرتُ أنكِ الصديقة التي تشبهني، ومن يومها لم تتوقف أجمل الحكايات."
+        },
+        {
+          date: "مواقف لا تُنسى",
+          title: "سند في كل الأوقات",
+          text: "في أوقات الفرح قبل الشدة، كنتِ دائماً أول الحاضرين بكلمة طيبة وموقف يثبت معدنكِ الأصيل."
+        },
+        {
+          date: "وعد صداقتنا",
+          title: "معاً في كل الأعوام القادمة",
+          text: "مهما كبرنا وتغيرت الأيام، ستبقين دائماً صديقتي المفضلة وأقرب الناس إلى قلبي."
+        }
+      ]
+    };
+
+    /* =========================================================================
+       8 لوحات ألوان فاخرة
+       ========================================================================= */
+    const COLOR_PALETTES = [
+      {
+        id: "soft-blush",
+        name: "الوردي الكلاسيكي الناعم",
+        swatch: ["#fdf4f6", "#ebb9c7", "#c95b7a"],
+        vars: {
+          "--bg-primary": "#fdf4f6",
+          "--bg-secondary": "#f9e8ed",
+          "--card-surface": "rgba(255, 255, 255, 0.91)",
+          "--card-border": "rgba(225, 165, 182, 0.38)",
+          "--text-primary": "#5e1b30",
+          "--text-secondary": "#9c5268",
+          "--accent-primary": "#c95b7a",
+          "--accent-hover": "#b34867",
+          "--accent-soft": "#fce8ee",
+          "--envelope-body": "#ebb9c7",
+          "--envelope-flap": "#e3a7b8",
+          "--envelope-pocket": "#f2c9d5",
+          "--envelope-trim": "#d4af37",
+          "--seal-base": "#c8748c",
+          "--seal-rim": "#b05c74",
+          "--seal-highlight": "#e39ab0",
+          "--seal-emboss": "#fff7fa",
+          "--particle-color-1": "#e89bb2",
+          "--particle-color-2": "#f4c2d0",
+          "--particle-color-3": "#d4af37",
+          "--shadow-tint": "rgba(145, 58, 84, 0.14)"
+        }
+      },
+      {
+        id: "royal-burgundy",
+        name: "العنابي والذهبي الملكي",
+        swatch: ["#fbf3f4", "#8c1d38", "#c59b27"],
+        vars: {
+          "--bg-primary": "#fbf3f4",
+          "--bg-secondary": "#f3dfe3",
+          "--card-surface": "rgba(255, 252, 252, 0.92)",
+          "--card-border": "rgba(197, 155, 39, 0.35)",
+          "--text-primary": "#4a0e1e",
+          "--text-secondary": "#85384b",
+          "--accent-primary": "#8c1d38",
+          "--accent-hover": "#70142b",
+          "--accent-soft": "#f7e6ea",
+          "--envelope-body": "#8c1d38",
+          "--envelope-flap": "#75152d",
+          "--envelope-pocket": "#9e2643",
+          "--envelope-trim": "#d4af37",
+          "--seal-base": "#c59b27",
+          "--seal-rim": "#9e7a18",
+          "--seal-highlight": "#e5c158",
+          "--seal-emboss": "#fff8e1",
+          "--particle-color-1": "#9e2643",
+          "--particle-color-2": "#d4af37",
+          "--particle-color-3": "#e8b4c0",
+          "--shadow-tint": "rgba(117, 21, 45, 0.18)"
+        }
+      },
+      {
+        id: "dusty-lavender",
+        name: "اللافندر والوردي الغباري",
+        swatch: ["#f7f4fb", "#cbb8dc", "#8b63a8"],
+        vars: {
+          "--bg-primary": "#f7f4fb",
+          "--bg-secondary": "#ede6f5",
+          "--card-surface": "rgba(255, 255, 255, 0.88)",
+          "--card-border": "rgba(176, 148, 201, 0.36)",
+          "--text-primary": "#3c2352",
+          "--text-secondary": "#77598f",
+          "--accent-primary": "#8b63a8",
+          "--accent-hover": "#754f91",
+          "--accent-soft": "#f1eaf8",
+          "--envelope-body": "#cbb8dc",
+          "--envelope-flap": "#bca5d1",
+          "--envelope-pocket": "#d7c7e6",
+          "--envelope-trim": "#c9a86a",
+          "--seal-base": "#9b72b8",
+          "--seal-rim": "#7d5599",
+          "--seal-highlight": "#be9bd6",
+          "--seal-emboss": "#f7f0fc",
+          "--particle-color-1": "#b896d4",
+          "--particle-color-2": "#e3b8cf",
+          "--particle-color-3": "#d4af37",
+          "--shadow-tint": "rgba(117, 79, 145, 0.14)"
+        }
+      },
+      {
+        id: "warm-ivory",
+        name: "الكريمي والوردي الدافئ",
+        swatch: ["#fdf8f3", "#edd2c2", "#c87863"],
+        vars: {
+          "--bg-primary": "#fdf8f3",
+          "--bg-secondary": "#f7ece2",
+          "--card-surface": "rgba(255, 253, 250, 0.90)",
+          "--card-border": "rgba(218, 174, 152, 0.38)",
+          "--text-primary": "#572c21",
+          "--text-secondary": "#945f50",
+          "--accent-primary": "#c87863",
+          "--accent-hover": "#b0624e",
+          "--accent-soft": "#f9ebe6",
+          "--envelope-body": "#edd2c2",
+          "--envelope-flap": "#e3c1ae",
+          "--envelope-pocket": "#f3dfd3",
+          "--envelope-trim": "#c89d54",
+          "--seal-base": "#c87863",
+          "--seal-rim": "#a85c48",
+          "--seal-highlight": "#e29b88",
+          "--seal-emboss": "#fff4ef",
+          "--particle-color-1": "#e5a896",
+          "--particle-color-2": "#f2d2c4",
+          "--particle-color-3": "#d4af37",
+          "--shadow-tint": "rgba(168, 92, 72, 0.13)"
+        }
+      },
+      {
+        id: "emerald-gold",
+        name: "الزمردي والذهبي",
+        swatch: ["#f3f8f6", "#235c4b", "#c89d3c"],
+        vars: {
+          "--bg-primary": "#f3f8f6",
+          "--bg-secondary": "#e3efe9",
+          "--card-surface": "rgba(255, 255, 255, 0.90)",
+          "--card-border": "rgba(200, 157, 60, 0.35)",
+          "--text-primary": "#143b30",
+          "--text-secondary": "#487366",
+          "--accent-primary": "#235c4b",
+          "--accent-hover": "#194739",
+          "--accent-soft": "#e5f1ed",
+          "--envelope-body": "#235c4b",
+          "--envelope-flap": "#1b4a3c",
+          "--envelope-pocket": "#2c6e5a",
+          "--envelope-trim": "#d4af37",
+          "--seal-base": "#c89d3c",
+          "--seal-rim": "#9e7822",
+          "--seal-highlight": "#e6c36c",
+          "--seal-emboss": "#fffbe8",
+          "--particle-color-1": "#3b826d",
+          "--particle-color-2": "#d4af37",
+          "--particle-color-3": "#a5cbbd",
+          "--shadow-tint": "rgba(25, 71, 57, 0.16)"
+        }
+      },
+      {
+        id: "celestial-pearl",
+        name: "الأزرق السماوي واللؤلؤي",
+        swatch: ["#f4f8fc", "#bdd3e8", "#5882ad"],
+        vars: {
+          "--bg-primary": "#f4f8fc",
+          "--bg-secondary": "#e6eff8",
+          "--card-surface": "rgba(255, 255, 255, 0.90)",
+          "--card-border": "rgba(148, 182, 214, 0.38)",
+          "--text-primary": "#1e3a57",
+          "--text-secondary": "#557696",
+          "--accent-primary": "#5882ad",
+          "--accent-hover": "#446c94",
+          "--accent-soft": "#e8f1fa",
+          "--envelope-body": "#bdd3e8",
+          "--envelope-flap": "#aac4de",
+          "--envelope-pocket": "#cde0f2",
+          "--envelope-trim": "#c5a86b",
+          "--seal-base": "#6b93bd",
+          "--seal-rim": "#4f759c",
+          "--seal-highlight": "#93b7db",
+          "--seal-emboss": "#f2f8ff",
+          "--particle-color-1": "#8bb3db",
+          "--particle-color-2": "#c9dff2",
+          "--particle-color-3": "#d4af37",
+          "--shadow-tint": "rgba(68, 108, 148, 0.14)"
+        }
+      },
+      {
+        id: "warm-mocha",
+        name: "الموكا والذهبي",
+        swatch: ["#faf6f3", "#cbb4a4", "#8c6249"],
+        vars: {
+          "--bg-primary": "#faf6f3",
+          "--bg-secondary": "#f0e7e0",
+          "--card-surface": "rgba(255, 253, 251, 0.91)",
+          "--card-border": "rgba(184, 152, 130, 0.38)",
+          "--text-primary": "#452d1e",
+          "--text-secondary": "#7d5e4b",
+          "--accent-primary": "#8c6249",
+          "--accent-hover": "#734e38",
+          "--accent-soft": "#f3ebe5",
+          "--envelope-body": "#cbb4a4",
+          "--envelope-flap": "#bda290",
+          "--envelope-pocket": "#d9c5b8",
+          "--envelope-trim": "#c99e48",
+          "--seal-base": "#9c6f54",
+          "--seal-rim": "#7a523a",
+          "--seal-highlight": "#bf947a",
+          "--seal-emboss": "#faf2ec",
+          "--particle-color-1": "#bfa08c",
+          "--particle-color-2": "#e3cfc3",
+          "--particle-color-3": "#d4af37",
+          "--shadow-tint": "rgba(115, 78, 56, 0.14)"
+        }
+      },
+      {
+        id: "midnight-velvet",
+        name: "الليلي المخملي",
+        swatch: ["#161321", "#322847", "#d9a74a"],
+        vars: {
+          "--bg-primary": "#161321",
+          "--bg-secondary": "#221c33",
+          "--card-surface": "rgba(34, 28, 51, 0.88)",
+          "--card-border": "rgba(217, 167, 74, 0.34)",
+          "--text-primary": "#f9eef2",
+          "--text-secondary": "#cbb8c8",
+          "--accent-primary": "#e09cb3",
+          "--accent-hover": "#cc839c",
+          "--accent-soft": "rgba(224, 156, 179, 0.16)",
+          "--envelope-body": "#322847",
+          "--envelope-flap": "#271f38",
+          "--envelope-pocket": "#3d3157",
+          "--envelope-trim": "#e0b354",
+          "--seal-base": "#d9a74a",
+          "--seal-rim": "#a87b28",
+          "--seal-highlight": "#f2ca79",
+          "--seal-emboss": "#241908",
+          "--particle-color-1": "#e0b354",
+          "--particle-color-2": "#e09cb3",
+          "--particle-color-3": "#ffffff",
+          "--shadow-tint": "rgba(0, 0, 0, 0.45)"
+        }
+      }
+    ];
+
+    /* =========================================================================
+       7 أنماط للمؤثرات المتساقطة
+       ========================================================================= */
+    const EFFECT_STYLES = [
+      { id: "petals", name: "بتلات الورد الناعمة", desc: "بتلات جورية متمايلة بواقعية", icon: "🌹" },
+      { id: "hearts", name: "قلوب ناعمة", desc: "قلوب رقيقة تطفو بهدوء", icon: "💗" },
+      { id: "sparkles", name: "نجوم وبريق ذهبي", desc: "نجوم متلألئة بأجواء احتفالية", icon: "✨" },
+      { id: "sakura", name: "أزهار الكرز", desc: "بتلات ساكورا ربيعية ناعمة", icon: "🌸" },
+      { id: "butterflies", name: "فراشات مضيئة", desc: "فراشات ترفرف بأجنحة رقيقة", icon: "🦋" },
+      { id: "ribbons", name: "شرائط احتفالية", desc: "قصاصات حريرية لعيد الميلاد", icon: "🎀" },
+      { id: "none", name: "بدون مؤثرات", desc: "خلفية صافية هادئة تماماً", icon: "🌿" }
+    ];
+
+    /* =========================================================================
+       6 تصاميم للظرف
+       ========================================================================= */
+    const ENVELOPE_DESIGNS = [
+      { id: "classic", name: "ظرف كلاسيكي مثلث ناعم", desc: "طيات ورقية ناعمة ومثلث انسيابي" },
+      { id: "royal", name: "ظرف ملكي بحواف ذهبية مزدوجة", desc: "إطار ذهبي مزدوج بلمسة فاخرة" },
+      { id: "parisian", name: "ظرف دائري الغطاء بطابع باريسي", desc: "غطاء منحني ناعم وزوايا دائرية" },
+      { id: "velvet", name: "ظرف مخملي بارز الإطار", desc: "إطار بارز وظلال مخملية عميقة" },
+      { id: "vintage", name: "ظرف بطابع بريدي عتيق", desc: "حواف مزخرفة بخطوط بريدية كلاسيكية" },
+      { id: "vellum", name: "ظرف زجاجي شفاف ناعم", desc: "ورق شفاف يكشف البطاقة برقة" }
+    ];
+
+    /* =========================================================================
+       6 أختام شمعية — ختم حرف E الخطي الراقي كأول خيار افتراضي بارز
+       ========================================================================= */
+    const WAX_SEAL_DESIGNS = [
+      {
+        id: "script-monogram-e",
+        name: "ختم حرف E خطي راقٍ",
+        svg: `<circle cx="24" cy="24" r="17.2" fill="none" stroke="var(--seal-emboss)" stroke-width="1.15" opacity="0.86"/>
+              <circle cx="24" cy="24" r="14.6" fill="none" stroke="var(--seal-emboss)" stroke-width="0.85" stroke-dasharray="2.4 2" opacity="0.68"/>
+              <path d="M31.6 15.2C29.4 13.7 25.8 13.8 23.2 15.7C20.8 17.4 19.3 20.6 18.2 24.2C17.1 27.7 16.4 30.8 18.7 32.8C20.9 34.7 26.1 34.4 30.2 32.1" fill="none" stroke="var(--seal-emboss)" stroke-width="2.45" stroke-linecap="round"/>
+              <path d="M19.4 23.8C22.5 23.2 25.9 23.1 28.6 23.7" fill="none" stroke="var(--seal-emboss)" stroke-width="1.95" stroke-linecap="round"/>
+              <path d="M29.9 18.1C27.2 17.7 23.9 18.1 21.4 19.2" fill="none" stroke="var(--seal-emboss)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M15.1 27.6C14.1 29.8 15.1 32 17.2 32.6" fill="none" stroke="var(--seal-emboss)" stroke-width="1.35" stroke-linecap="round"/>`
+      },
+      {
+        id: "double-heart",
+        name: "القلب المزدوج",
+        svg: `<path d="M24 37.5C24 37.5 10 28.4 10 18.8C10 14.3 13.5 11 17.8 11C20.4 11 22.7 12.3 24 14.3C25.3 12.3 27.6 11 30.2 11C34.5 11 38 14.3 38 18.8C38 28.4 24 37.5 24 37.5Z" fill="var(--seal-emboss)"/>`
+      },
+      {
+        id: "rose",
+        name: "الوردة الجورية",
+        svg: `<circle cx="24" cy="24" r="11" fill="none" stroke="var(--seal-emboss)" stroke-width="1.8"/>
+              <path d="M24 15C28 15 31 18 31 22C31 26.5 27.5 30 23 30C19 30 16 27 16 23C16 19.5 18.8 17 22.2 17C25 17 27 19 27 21.8C27 24.2 25.2 26 22.8 26" fill="none" stroke="var(--seal-emboss)" stroke-width="2" stroke-linecap="round"/>`
+      },
+      {
+        id: "crown",
+        name: "التاج الملكي",
+        svg: `<path d="M12 31L10 18L18 23L24 14L30 23L38 18L36 31H12Z" fill="var(--seal-emboss)"/>
+              <rect x="12" y="33" width="24" height="2.8" rx="1.4" fill="var(--seal-emboss)"/>`
+      },
+      {
+        id: "butterfly",
+        name: "الفراشة الرقيقة",
+        svg: `<path d="M23 23C19 14 10 12 10 19C10 23 14 25 21 25C15 26 12 30 14 34C16 37 21 34 23 28" fill="var(--seal-emboss)"/>
+              <path d="M25 23C29 14 38 12 38 19C38 23 34 25 27 25C33 26 36 30 34 34C32 37 27 34 25 28" fill="var(--seal-emboss)"/>
+              <line x1="24" y1="15" x2="24" y2="34" stroke="var(--seal-emboss)" stroke-width="2" stroke-linecap="round"/>`
+      },
+      {
+        id: "starburst",
+        name: "نجمة وبريق عيد الميلاد",
+        svg: `<path d="M24 10L27.2 20.8L38 24L27.2 27.2L24 38L20.8 27.2L10 24L20.8 20.8L24 10Z" fill="var(--seal-emboss)"/>`
+      }
+    ];
+
+    /* =========================================================================
+       حالة التطبيق الافتراضية (ختم حرف E الخطي كخيار أول وافتراضي)
+       ========================================================================= */
+    const state = {
+      currentScreen: "password",
+      paletteId: "warm-mocha",
+      customColors: {
+        "--bg-primary": "#faf6f3",
+        "--bg-secondary": "#f0e7e0",
+        "--card-surface": "rgba(255, 253, 251, 0.91)",
+        "--card-border": "rgba(184, 152, 130, 0.38)",
+        "--text-primary": "#452d1e",
+        "--text-secondary": "#7d5e4b",
+        "--accent-primary": "#8c6249",
+        "--accent-hover": "#734e38",
+        "--accent-soft": "#f3ebe5",
+        "--envelope-body": "#cbb4a4",
+        "--envelope-flap": "#bda290",
+        "--envelope-pocket": "#d9c5b8",
+        "--envelope-trim": "#c99e48",
+        "--seal-base": "#9c6f54",
+        "--seal-rim": "#7a523a",
+        "--seal-highlight": "#bf947a",
+        "--seal-emboss": "#faf2ec",
+        "--particle-color-1": "#bfa08c",
+        "--particle-color-2": "#e3cfc3",
+        "--particle-color-3": "#d4af37",
+        "--shadow-tint": "rgba(115, 78, 56, 0.14)"
+      },
+      effectId: "hearts",
+      effectDensity: 28,
+      effectSpeed: 1,
+      envelopeId: "royal",
+      sealId: "script-monogram-e",
+      fontMode: "cairo",
+      frameMode: "classic",
+      animMode: "smooth",
+      showSeconds: true,
+      showCounter: true,
+      showTimeline: true,
+      showAudioBar: true,
+      currentPhotoIdx: 0,
+      isPlaying: false,
+      activeTrack: 0
+    };
+
+    /* =========================================================================
+       محرك الموسيقى التوليفية والمقطوعة الصوتية عبر الرابط المباشر
+       ========================================================================= */
+    class GentleMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.timer = null;
+        this.step = 0;
+        this.audioEl = null;
+        this.tracks = [
+          {
+            name: "لحن يوم ميلادك",
+            tempo: 460,
+            notes: [
+              261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
+              261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+              261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
+              466.16, 466.16, 440.00, 349.23, 392.00, 349.23
+            ]
+          },
+          {
+            name: "العندليب يوصفك",
+            tempo: 520,
+            notes: [
+              293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 440.00, 392.00,
+              369.99, 392.00, 311.13, 293.66, 349.23, 329.63, 293.66, 261.63
+            ]
+          }
+        ];
+      }
+
+      setCustomMusicStatus(msg, type = "info") {
+        const el = document.getElementById("customMusicStatusMsg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove(
+          "hidden",
+          "text-emerald-700", "bg-emerald-50", "border", "border-emerald-200",
+          "text-amber-800", "bg-amber-50", "border-amber-200",
+          "text-rose-700", "bg-rose-50", "border-rose-200"
+        );
+        if (type === "success") {
+          el.classList.add("text-emerald-700", "bg-emerald-50", "border", "border-emerald-200");
+        } else if (type === "warn") {
+          el.classList.add("text-amber-800", "bg-amber-50", "border", "border-amber-200");
+        } else {
+          el.classList.add("text-rose-700", "bg-rose-50", "border", "border-rose-200");
+        }
+      }
+
+      ensureAudioElement() {
+        if (!this.audioEl) {
+          this.audioEl = new Audio();
+          this.audioEl.preload = "auto";
+          this.audioEl.loop = true;
+        }
+        return this.audioEl;
+      }
+
+      stopSynthLoop() {
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+
+      stopCustomAudio() {
+        if (this.audioEl) {
+          try {
+            this.audioEl.pause();
+            this.audioEl.currentTime = 0;
+          } catch (_err) {
+            // تجاهل خطأ الإيقاف
+          }
+        }
+      }
+
+      initContext() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        } catch (_err) {
+          this.ctx = null;
+        }
+      }
+
+      playNote(freq, duration = 0.9) {
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const subOsc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = state.activeTrack === 0 ? "sine" : "triangle";
+          subOsc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.065, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          subOsc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + duration + 0.05);
+          subOsc.stop(now + duration + 0.05);
+        } catch (_err) {
+          // تجاهل أماناً إذا قيّد المتصفح الصوت
+        }
+      }
+
+      startSynthTrack(trackIdx = 0) {
+        this.stopCustomAudio();
+        this.stopSynthLoop();
+        state.activeTrack = trackIdx === 1 ? 1 : 0;
+        this.initContext();
+        state.isPlaying = true;
+        updateAudioUI();
+
+        const track = this.tracks[state.activeTrack] || this.tracks[0];
+        this.step = 0;
+        const tick = () => {
+          if (!state.isPlaying) return;
+          const freq = track.notes[this.step % track.notes.length];
+          this.playNote(freq, (track.tempo / 1000) * 1.85);
+          this.step++;
+        };
+        tick();
+        this.timer = setInterval(tick, track.tempo);
+      }
+
+      async startCustomUrlTrack(urlOverride = null) {
+        const targetUrl = String(urlOverride ?? GIFT_CONFIG.customMusicUrl ?? "").trim();
+        if (!targetUrl) {
+          this.setCustomMusicStatus("يرجى إدخال رابط صوتي مباشر أولاً؛ تم التحويل إلى اللحن التوليدي.", "warn");
+          this.startSynthTrack(0);
+          return;
+        }
+
+        this.stopSynthLoop();
+        this.stopCustomAudio();
+        state.activeTrack = 2;
+        state.isPlaying = true;
+        updateAudioUI();
+
+        const player = this.ensureAudioElement();
+        player.src = targetUrl;
+
+        try {
+          await player.play();
+          this.setCustomMusicStatus(
+            `جاري تشغيل المقطوعة المخصصة: ${GIFT_CONFIG.customMusicTitle || "مقطوعتي المخصصة"} ✓`,
+            "success"
+          );
+        } catch (_err) {
+          this.setCustomMusicStatus(
+            "تعذر تشغيل الرابط الصوتي (قد يكون غير مدعوم أو محجوباً بـ CORS). تم العودة بسلاسة إلى اللحن التوليدي.",
+            "warn"
+          );
+          this.startSynthTrack(0);
+        }
+      }
+
+      start(trackIdx = state.activeTrack) {
+        if (trackIdx === 2) {
+          this.startCustomUrlTrack();
+        } else {
+          this.startSynthTrack(trackIdx);
+        }
+      }
+
+      stop() {
+        this.stopSynthLoop();
+        this.stopCustomAudio();
+        state.isPlaying = false;
+        updateAudioUI();
+      }
+
+      toggle() {
+        if (state.isPlaying) {
+          this.stop();
+        } else {
+          if (state.activeTrack === 2 && !GIFT_CONFIG.customMusicUrl.trim()) {
+            state.activeTrack = 0;
+          }
+          this.start(state.activeTrack);
+        }
+      }
+    }
+
+    const musicEngine = new GentleMusicEngine();
+
+    function updateAudioUI() {
+      const playIcon = document.getElementById("audioPlayIcon");
+      const pills = document.querySelectorAll(".track-pill-btn");
+      const customPill = document.getElementById("customTrackPillBtn");
+      const customLabel = document.getElementById("customTrackPillLabel");
+
+      const hasCustom = Boolean((GIFT_CONFIG.customMusicUrl || "").trim()) || state.useCustomMusicTrack;
+      if (customLabel) {
+        customLabel.textContent = (GIFT_CONFIG.customMusicTitle || "").trim() || "مقطوعتي";
+      }
+      if (customPill) {
+        customPill.classList.toggle("hidden", !hasCustom);
+      }
+
+      if (playIcon) playIcon.textContent = state.isPlaying ? "❚❚" : "▶";
+
+      pills.forEach((btn) => {
+        const idx = Number(btn.dataset.trackIndex);
+        const active = idx === state.activeTrack;
+        btn.classList.toggle("is-playing", active && state.isPlaying);
+        if (active) {
+          btn.style.background = "var(--accent-soft)";
+          btn.style.color = "var(--accent-primary)";
+          btn.style.border = "1px solid var(--card-border)";
+        } else {
+          btn.style.background = "transparent";
+          btn.style.color = "var(--text-secondary)";
+          btn.style.border = "1px solid transparent";
+        }
+      });
+    }
+
+    /* =========================================================================
+       محرك المؤثرات المتساقطة (7 أنماط)
+       ========================================================================= */
+    const canvas = document.getElementById("ambientCanvas");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    let particles = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createParticle() {
+      const w = canvas ? canvas.width : window.innerWidth;
+      const h = canvas ? canvas.height : window.innerHeight;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h - h,
+        size: 7 + Math.random() * 9,
+        speedY: 0.55 + Math.random() * 0.95,
+        speedX: (Math.random() - 0.5) * 0.6,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        swayPhase: Math.random() * Math.PI * 2,
+        opacity: 0.45 + Math.random() * 0.45,
+        colorIndex: Math.floor(Math.random() * 3) + 1
+      };
+    }
+
+    function syncParticleCount() {
+      if (state.effectId === "none") {
+        particles = [];
+        return;
+      }
+      while (particles.length < state.effectDensity) {
+        particles.push(createParticle());
+      }
+      while (particles.length > state.effectDensity) {
+        particles.pop();
+      }
+    }
+
+    function getVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function drawParticle(p) {
+      if (!ctx) return;
+      const color = getVar(`--particle-color-${p.colorIndex}`) || "#e89bb2";
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+
+      const s = p.size;
+
+      switch (state.effectId) {
+        case "petals": {
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.bezierCurveTo(s * 0.9, -s * 0.6, s * 0.85, s * 0.7, 0, s);
+          ctx.bezierCurveTo(-s * 0.85, s * 0.7, -s * 0.9, -s * 0.6, 0, -s);
+          ctx.fill();
+          break;
+        }
+        case "hearts": {
+          const hs = s * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(0, hs * 0.6);
+          ctx.bezierCurveTo(-hs * 1.4, -hs * 0.6, -hs * 0.6, -hs * 1.6, 0, -hs * 0.6);
+          ctx.bezierCurveTo(hs * 0.6, -hs * 1.6, hs * 1.4, -hs * 0.6, 0, hs * 0.6);
+          ctx.fill();
+          break;
+        }
+        case "sparkles": {
+          const rOuter = s * 0.85;
+          const rInner = s * 0.22;
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const r = i % 2 === 0 ? rOuter : rInner;
+            const a = (i * Math.PI) / 4;
+            if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+        case "sakura": {
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.9);
+          ctx.bezierCurveTo(s * 0.8, s * 0.4, s * 0.85, -s * 0.6, s * 0.22, -s * 0.95);
+          ctx.lineTo(0, -s * 0.65);
+          ctx.lineTo(-s * 0.22, -s * 0.95);
+          ctx.bezierCurveTo(-s * 0.85, -s * 0.6, -s * 0.8, s * 0.4, 0, s * 0.9);
+          ctx.fill();
+          break;
+        }
+        case "butterflies": {
+          const flap = Math.abs(Math.sin(p.swayPhase * 3)) * 0.65 + 0.35;
+          ctx.scale(flap, 1);
+          ctx.beginPath();
+          ctx.ellipse(-s * 0.45, -s * 0.2, s * 0.5, s * 0.35, -0.3, 0, Math.PI * 2);
+          ctx.ellipse(s * 0.45, -s * 0.2, s * 0.5, s * 0.35, 0.3, 0, Math.PI * 2);
+          ctx.ellipse(-s * 0.35, s * 0.35, s * 0.35, s * 0.25, 0.3, 0, Math.PI * 2);
+          ctx.ellipse(s * 0.35, s * 0.35, s * 0.35, s * 0.25, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case "ribbons": {
+          ctx.beginPath();
+          ctx.roundRect(-s * 0.7, -s * 0.25, s * 1.4, s * 0.5, 3);
+          ctx.fill();
+          break;
+        }
+      }
+      ctx.restore();
+    }
+
+    function animateParticles() {
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (state.effectId !== "none") {
+          syncParticleCount();
+          for (const p of particles) {
+            p.swayPhase += 0.02 * state.effectSpeed;
+            p.y += p.speedY * state.effectSpeed;
+            p.x += (p.speedX + Math.sin(p.swayPhase) * 0.55) * state.effectSpeed;
+            p.angle += p.spin * state.effectSpeed;
+
+            if (p.y > canvas.height + 25) {
+              p.y = -20;
+              p.x = Math.random() * canvas.width;
+            }
+            if (p.x > canvas.width + 25) p.x = -20;
+            if (p.x < -25) p.x = canvas.width + 20;
+
+            drawParticle(p);
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* =========================================================================
+       بناء الظروف الستة والأختام الستة ومزامنة معاينة الختم في شاشة كلمة السر
+       ========================================================================= */
+    function renderEnvelopeArchitecture(designId) {
+      state.envelopeId = designId;
+      const stage = document.getElementById("envelopeStage");
+      const pocketSvg = document.getElementById("envelopePocketSvg");
+      const flapSvg = document.getElementById("envelopeFlapSvg");
+      if (!stage || !pocketSvg || !flapSvg) return;
+
+      stage.className = `envelope-stage env-style-${designId} mb-8`;
+
+      if (designId === "parisian") {
+        pocketSvg.innerHTML = `
+          <path d="M0,15 Q170,135 340,15 L340,224 L0,224 Z" fill="var(--envelope-pocket)" />
+          <path d="M0,224 Q170,105 340,224 Z" fill="var(--envelope-body)" opacity="0.88" />
+          <path d="M0,224 Q170,105 340,224" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+        `;
+        flapSvg.innerHTML = `
+          <path d="M0,0 L340,0 L340,28 Q170,152 0,28 Z" fill="var(--envelope-flap)" />
+          <path d="M0,28 Q170,152 340,28" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+        `;
+      } else if (designId === "royal") {
+        pocketSvg.innerHTML = `
+          <polygon points="0,0 170,122 0,224" fill="var(--envelope-pocket)" />
+          <polygon points="340,0 170,122 340,224" fill="var(--envelope-pocket)" />
+          <polygon points="0,224 170,108 340,224" fill="var(--envelope-body)" />
+          <polyline points="0,224 170,108 340,224" fill="none" stroke="var(--envelope-trim)" stroke-width="2" />
+        `;
+        flapSvg.innerHTML = `
+          <polygon points="0,0 340,0 170,134" fill="var(--envelope-flap)" />
+          <polyline points="8,4 170,126 332,4" fill="none" stroke="var(--envelope-trim)" stroke-width="2" />
+        `;
+      } else if (designId === "vellum") {
+        pocketSvg.innerHTML = `
+          <polygon points="0,0 170,120 0,224" fill="rgba(255,255,255,0.34)" />
+          <polygon points="340,0 170,120 340,224" fill="rgba(255,255,255,0.28)" />
+          <polygon points="0,224 170,106 340,224" fill="rgba(255,255,255,0.46)" />
+          <polyline points="0,224 170,106 340,224" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+        `;
+        flapSvg.innerHTML = `
+          <polygon points="0,0 340,0 170,132" fill="rgba(255,255,255,0.52)" />
+          <polyline points="0,0 170,132 340,0" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" />
+        `;
+      } else {
+        pocketSvg.innerHTML = `
+          <polygon points="0,0 170,122 0,224" fill="var(--envelope-pocket)" />
+          <polygon points="340,0 170,122 340,224" fill="var(--envelope-pocket)" />
+          <polygon points="0,224 170,108 340,224" fill="var(--envelope-body)" />
+          <polyline points="0,224 170,108 340,224" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" />
+        `;
+        flapSvg.innerHTML = `
+          <polygon points="0,0 340,0 170,134" fill="var(--envelope-flap)" />
+          <polyline points="0,0 170,134 340,0" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.5" />
+        `;
+      }
+      updateStudioActiveStates();
+    }
+
+    function renderWaxSealDesign(sealId) {
+      state.sealId = sealId;
+      const found = WAX_SEAL_DESIGNS.find((s) => s.id === sealId) || WAX_SEAL_DESIGNS[0];
+      const sealSvgEl = document.getElementById("waxSealIconSvg");
+      const previewSealSvgEl = document.getElementById("passwordPreviewSealSvg");
+      if (sealSvgEl) sealSvgEl.innerHTML = found.svg;
+      if (previewSealSvgEl) previewSealSvgEl.innerHTML = found.svg;
+      updateStudioActiveStates();
+    }
+
+    /* =========================================================================
+       تطبيق الألوان ومنتقيات الألوان المخصصة
+       ========================================================================= */
+    function applyColorVars(varsObj) {
+      const root = document.documentElement;
+      Object.entries(varsObj).forEach(([k, v]) => {
+        root.style.setProperty(k, v);
+      });
+      state.customColors = { ...state.customColors, ...varsObj };
+      syncPickersWithState();
+    }
+
+    function selectPalette(paletteId) {
+      const pal = COLOR_PALETTES.find((p) => p.id === paletteId);
+      if (!pal) return;
+      state.paletteId = paletteId;
+      applyColorVars(pal.vars);
+      updateStudioActiveStates();
+    }
+
+    function rgbOrHexToHex(color) {
+      if (!color) return "#ffffff";
+      if (color.startsWith("#") && color.length === 7) return color;
+      const match = color.match(/\d+/g);
+      if (!match || match.length < 3) return "#ffffff";
+      return (
+        "#" +
+        match
+          .slice(0, 3)
+          .map((x) => Number(x).toString(16).padStart(2, "0"))
+          .join("")
+      );
+    }
+
+    function syncPickersWithState() {
+      const map = [
+        ["pickerBg", "--bg-primary"],
+        ["pickerEnvelope", "--envelope-body"],
+        ["pickerSeal", "--seal-base"],
+        ["pickerCard", "--card-surface"],
+        ["pickerAccent", "--accent-primary"],
+        ["pickerText", "--text-primary"]
+      ];
+      map.forEach(([id, cssVar]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = rgbOrHexToHex(state.customColors[cssVar]);
+      });
+    }
+
+    function shiftHex(hex, amount) {
+      const clean = hex.replace("#", "");
+      if (clean.length !== 6) return hex;
+      const num = parseInt(clean, 16);
+      const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+      const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amount));
+      const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amount));
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
+
+    function bindGranularPickers() {
+      document.getElementById("pickerBg").addEventListener("input", (e) => {
+        state.paletteId = "custom";
+        applyColorVars({ "--bg-primary": e.target.value, "--bg-secondary": shiftHex(e.target.value, -14) });
+        updateStudioActiveStates();
+      });
+      document.getElementById("pickerEnvelope").addEventListener("input", (e) => {
+        state.paletteId = "custom";
+        applyColorVars({
+          "--envelope-body": e.target.value,
+          "--envelope-flap": shiftHex(e.target.value, -14),
+          "--envelope-pocket": shiftHex(e.target.value, 14)
+        });
+        updateStudioActiveStates();
+      });
+      document.getElementById("pickerSeal").addEventListener("input", (e) => {
+        state.paletteId = "custom";
+        applyColorVars({
+          "--seal-base": e.target.value,
+          "--seal-rim": shiftHex(e.target.value, -22),
+          "--seal-highlight": shiftHex(e.target.value, 26)
+        });
+        updateStudioActiveStates();
+      });
+      document.getElementById("pickerCard").addEventListener("input", (e) => {
+        state.paletteId = "custom";
+        applyColorVars({ "--card-surface": e.target.value });
+        updateStudioActiveStates();
+      });
+      document.getElementById("pickerAccent").addEventListener("input", (e) => {
+        state.paletteId = "custom";
+        applyColorVars({
+          "--accent-primary": e.target.value,
+          "--accent-hover": shiftHex(e.target.value, -18),
+          "--particle-color-1": e.target.value
+        });
+        updateStudioActiveStates();
+      });
+      document.getElementById("pickerText").addEventListener("input", (e) => {
+        state.paletteId = "custom";
+        applyColorVars({
+          "--text-primary": e.target.value,
+          "--text-secondary": shiftHex(e.target.value, 45)
+        });
+        updateStudioActiveStates();
+      });
+    }
+
+    /* =========================================================================
+       تطبيق التخصيصات الإضافية ومزامنة حقول التحرير المباشر
+       ========================================================================= */
+    function applyExtraCustomizations() {
+      const root = document.documentElement;
+
+      const fontMap = {
+        cairo: "'Cairo', 'Tajawal', sans-serif",
+        amiri: "'Amiri', Georgia, serif",
+        tajawal: "'Tajawal', 'Cairo', sans-serif"
+      };
+      root.style.setProperty("--ui-font-family", fontMap[state.fontMode] || fontMap.cairo);
+
+      document.querySelectorAll(".extra-font-btn").forEach((btn) => {
+        const active = btn.dataset.fontMode === state.fontMode;
+        btn.className = active
+          ? "extra-font-btn p-2 rounded-xl border text-right text-xs font-bold bg-rose-50 border-rose-500 text-rose-950 transition"
+          : "extra-font-btn p-2 rounded-xl border text-right text-xs font-semibold bg-white border-slate-200 text-slate-700 transition";
+      });
+
+      document.body.classList.remove("frame-mode-classic", "frame-mode-gold", "frame-mode-frosty");
+      document.body.classList.add(`frame-mode-${state.frameMode}`);
+
+      document.querySelectorAll(".extra-frame-btn").forEach((btn) => {
+        const active = btn.dataset.frameMode === state.frameMode;
+        btn.className = active
+          ? "extra-frame-btn py-2 px-1.5 rounded-xl border text-[11px] font-bold bg-rose-50 border-rose-500 text-rose-950 transition"
+          : "extra-frame-btn py-2 px-1.5 rounded-xl border text-[11px] font-semibold bg-white border-slate-200 text-slate-700 transition";
+      });
+
+      document.body.classList.remove("anim-style-smooth", "anim-style-fade", "anim-style-stagger");
+      document.body.classList.add(`anim-style-${state.animMode}`);
+      if (state.animMode === "fade") {
+        root.style.setProperty("--anim-duration", "0.8s");
+        root.style.setProperty("--anim-distance", "0px");
+      } else if (state.animMode === "stagger") {
+        root.style.setProperty("--anim-duration", "0.75s");
+        root.style.setProperty("--anim-distance", "24px");
+      } else {
+        root.style.setProperty("--anim-duration", "0.55s");
+        root.style.setProperty("--anim-distance", "14px");
+      }
+
+      document.querySelectorAll(".extra-anim-btn").forEach((btn) => {
+        const active = btn.dataset.animMode === state.animMode;
+        btn.className = active
+          ? "extra-anim-btn py-2 px-1.5 rounded-xl border text-[11px] font-bold bg-rose-50 border-rose-500 text-rose-950 transition"
+          : "extra-anim-btn py-2 px-1.5 rounded-xl border text-[11px] font-semibold bg-white border-slate-200 text-slate-700 transition";
+      });
+
+      const secCell = document.getElementById("secondsBoxCell");
+      const boxesGrid = document.getElementById("counterBoxesGrid");
+      if (state.showSeconds) {
+        secCell.classList.remove("hidden");
+        boxesGrid.classList.remove("grid-cols-3");
+        boxesGrid.classList.add("grid-cols-4");
+      } else {
+        secCell.classList.add("hidden");
+        boxesGrid.classList.remove("grid-cols-4");
+        boxesGrid.classList.add("grid-cols-3");
+      }
+
+      document.getElementById("counterSectionCard").classList.toggle("hidden", !state.showCounter);
+      document.getElementById("timelineSectionCard").classList.toggle("hidden", !state.showTimeline);
+      document.getElementById("audioControllerBar").classList.toggle("hidden", !state.showAudioBar);
+
+      document.getElementById("letterHeadingTitle").textContent = GIFT_CONFIG.recipientTitle || "صديقتي المفضلة";
+      document.getElementById("envelopeCardPhrase").textContent = GIFT_CONFIG.envelopeCardPhrase || "عيد ميلاد سعيد يا أغلى صديقة ✨";
+      document.getElementById("passwordHintValue").textContent = GIFT_CONFIG.password || "for you";
+      updateAudioUI();
+      updateLiveCounter();
+    }
+
+    function syncContentEditorInputs() {
+      document.getElementById("editPasswordInput").value = GIFT_CONFIG.password;
+      document.getElementById("editRecipientTitleInput").value = GIFT_CONFIG.recipientTitle;
+      document.getElementById("editEnvelopePhraseInput").value = GIFT_CONFIG.envelopeCardPhrase;
+      document.getElementById("editLetterBodyTextarea").value = GIFT_CONFIG.letterParagraphs.join("\n");
+      document.getElementById("editStartDateInput").value = (GIFT_CONFIG.friendshipStartDate || "2024-11-21").slice(0, 10);
+      document.getElementById("editCustomMusicTitleInput").value = GIFT_CONFIG.customMusicTitle || "";
+      document.getElementById("editCustomMusicUrlInput").value = GIFT_CONFIG.customMusicUrl || "";
+      document.getElementById("useCustomMusicTrackCheckbox").checked = Boolean(GIFT_CONFIG.useCustomMusicTrack);
+
+      document.getElementById("toggleSecondsCheckbox").checked = state.showSeconds;
+      document.getElementById("toggleCounterCheckbox").checked = state.showCounter;
+      document.getElementById("toggleTimelineCheckbox").checked = state.showTimeline;
+      document.getElementById("toggleAudioBarCheckbox").checked = state.showAudioBar;
+
+      const photoInputsWrap = document.getElementById("photoEditorInputs");
+      photoInputsWrap.innerHTML = GIFT_CONFIG.photos
+        .map(
+          (p, i) => `
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-photo-caption="${i}" value="${p.caption.replace(/"/g, "&quot;")}" placeholder="تعليق الصورة ${i + 1}" class="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px]" />
+            <input type="text" data-photo-url="${i}" dir="ltr" value="${p.url.replace(/"/g, "&quot;")}" placeholder="رابط الصورة ${i + 1}" class="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px]" />
+          </div>
+        `
+        )
+        .join("");
+
+      const milestoneInputsWrap = document.getElementById("milestoneEditorInputs");
+      milestoneInputsWrap.innerHTML = GIFT_CONFIG.milestones
+        .map(
+          (m, i) => `
+          <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <input type="text" data-ms-title="${i}" value="${m.title.replace(/"/g, "&quot;")}" class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-bold" />
+            <input type="text" data-ms-text="${i}" value="${m.text.replace(/"/g, "&quot;")}" class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px]" />
+          </div>
+        `
+        )
+        .join("");
+
+      photoInputsWrap.querySelectorAll("[data-photo-caption]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.photoCaption);
+          if (GIFT_CONFIG.photos[idx]) GIFT_CONFIG.photos[idx].caption = e.target.value;
+        });
+      });
+
+      photoInputsWrap.querySelectorAll("[data-photo-url]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.photoUrl);
+          if (GIFT_CONFIG.photos[idx] && e.target.value.trim()) {
+            GIFT_CONFIG.photos[idx].url = e.target.value.trim();
+          }
+        });
+      });
+
+      milestoneInputsWrap.querySelectorAll("[data-ms-title]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.msTitle);
+          if (GIFT_CONFIG.milestones[idx]) {
+            GIFT_CONFIG.milestones[idx].title = e.target.value;
+            renderCelebrationContent();
+          }
+        });
+      });
+
+      milestoneInputsWrap.querySelectorAll("[data-ms-text]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.msText);
+          if (GIFT_CONFIG.milestones[idx]) {
+            GIFT_CONFIG.milestones[idx].text = e.target.value;
+            renderCelebrationContent();
+          }
+        });
+      });
+    }
+
+    function bindContentAndExtraListeners() {
+      document.getElementById("editPasswordInput").addEventListener("input", (e) => {
+        GIFT_CONFIG.password = e.target.value.trim() || "for you";
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("editRecipientTitleInput").addEventListener("input", (e) => {
+        GIFT_CONFIG.recipientTitle = e.target.value;
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("editEnvelopePhraseInput").addEventListener("input", (e) => {
+        GIFT_CONFIG.envelopeCardPhrase = e.target.value;
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("editLetterBodyTextarea").addEventListener("input", (e) => {
+        const lines = e.target.value
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
+        GIFT_CONFIG.letterParagraphs = lines.length ? lines : [""];
+        renderCelebrationContent();
+      });
+
+      document.getElementById("editStartDateInput").addEventListener("change", (e) => {
+        if (e.target.value) {
+          GIFT_CONFIG.friendshipStartDate = `${e.target.value}T00:00:00`;
+          const formatted = new Date(GIFT_CONFIG.friendshipStartDate).toLocaleDateString("ar-EG", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+          GIFT_CONFIG.friendshipSinceLabel = `منذ ${formatted}`;
+          renderCelebrationContent();
+          updateLiveCounter();
+        }
+      });
+
+      document.getElementById("applyPhotoCaptionsBtn").addEventListener("click", () => {
+        renderPhotoStack();
+      });
+
+      document.querySelectorAll(".extra-font-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fontMode = btn.dataset.fontMode;
+          applyExtraCustomizations();
+        });
+      });
+
+      document.querySelectorAll(".extra-frame-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.frameMode = btn.dataset.frameMode;
+          applyExtraCustomizations();
+        });
+      });
+
+      document.querySelectorAll(".extra-anim-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.animMode = btn.dataset.animMode;
+          applyExtraCustomizations();
+        });
+      });
+
+      document.getElementById("toggleSecondsCheckbox").addEventListener("change", (e) => {
+        state.showSeconds = e.target.checked;
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("toggleCounterCheckbox").addEventListener("change", (e) => {
+        state.showCounter = e.target.checked;
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("toggleTimelineCheckbox").addEventListener("change", (e) => {
+        state.showTimeline = e.target.checked;
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("toggleAudioBarCheckbox").addEventListener("change", (e) => {
+        state.showAudioBar = e.target.checked;
+        applyExtraCustomizations();
+      });
+
+      document.getElementById("editCustomMusicTitleInput").addEventListener("input", (e) => {
+        GIFT_CONFIG.customMusicTitle = e.target.value;
+        updateAudioUI();
+      });
+
+      document.getElementById("editCustomMusicUrlInput").addEventListener("input", (e) => {
+        GIFT_CONFIG.customMusicUrl = e.target.value.trim();
+        if (GIFT_CONFIG.customMusicUrl) {
+          GIFT_CONFIG.useCustomMusicTrack = true;
+          document.getElementById("useCustomMusicTrackCheckbox").checked = true;
+        }
+        updateAudioUI();
+      });
+
+      document.getElementById("useCustomMusicTrackCheckbox").addEventListener("change", (e) => {
+        GIFT_CONFIG.useCustomMusicTrack = e.target.checked;
+        if (e.target.checked && GIFT_CONFIG.customMusicUrl.trim()) {
+          musicEngine.startCustomUrlTrack(GIFT_CONFIG.customMusicUrl.trim());
+        } else if (!e.target.checked && state.activeTrack === 2) {
+          musicEngine.startSynthTrack(0);
+        }
+        updateAudioUI();
+      });
+
+      document.getElementById("testCustomMusicBtn").addEventListener("click", () => {
+        const urlVal = document.getElementById("editCustomMusicUrlInput").value.trim();
+        const titleVal = document.getElementById("editCustomMusicTitleInput").value.trim();
+        GIFT_CONFIG.customMusicUrl = urlVal;
+        if (titleVal) GIFT_CONFIG.customMusicTitle = titleVal;
+        GIFT_CONFIG.useCustomMusicTrack = Boolean(urlVal);
+        document.getElementById("useCustomMusicTrackCheckbox").checked = GIFT_CONFIG.useCustomMusicTrack;
+        updateAudioUI();
+        musicEngine.startCustomUrlTrack(urlVal);
+      });
+
+      document.getElementById("clearCustomMusicBtn").addEventListener("click", () => {
+        GIFT_CONFIG.customMusicUrl = "";
+        GIFT_CONFIG.useCustomMusicTrack = false;
+        document.getElementById("editCustomMusicUrlInput").value = "";
+        document.getElementById("useCustomMusicTrackCheckbox").checked = false;
+        musicEngine.setCustomMusicStatus("تم مسح الرابط المخصص والعودة إلى المقطوعات المدمجة.", "warn");
+        if (state.activeTrack === 2) {
+          musicEngine.startSynthTrack(0);
+        }
+        updateAudioUI();
+      });
+    }
+
+    /* =========================================================================
+       التنقل بين الشاشات وفتح الظرف
+       ========================================================================= */
+    function switchScreen(screenName) {
+      state.currentScreen = screenName;
+      ["password", "envelope", "celebration"].forEach((name) => {
+        const el = document.getElementById(`screen-${name}`);
+        if (!el) return;
+        if (name === screenName) {
+          el.classList.remove("screen-hidden");
+        } else {
+          el.classList.add("screen-hidden");
+        }
+      });
+
+      if (screenName === "envelope") {
+        const envWrap = document.getElementById("envelopeWrapper");
+        if (envWrap) envWrap.classList.remove("is-open");
+      }
+
+      document.querySelectorAll(".screen-switch-btn").forEach((btn) => {
+        const active = btn.dataset.previewScreen === screenName;
+        btn.style.background = active ? "#e11d48" : "#ffffff";
+        btn.style.color = active ? "#ffffff" : "#881337";
+      });
+    }
+
+    document.getElementById("passwordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("passwordInput");
+      const box = document.getElementById("passwordInputBox");
+      const err = document.getElementById("passwordErrorMsg");
+      const entered = (input.value || "").trim().toLowerCase();
+      const expected = (GIFT_CONFIG.password || "for you").trim().toLowerCase();
+
+      if (entered === expected) {
+        err.classList.add("hidden");
+        switchScreen("envelope");
+      } else {
+        err.classList.remove("hidden");
+        box.classList.remove("animate-shake");
+        void box.offsetWidth;
+        box.classList.add("animate-shake");
+      }
+    });
+
+    document.getElementById("waxSealBtn").addEventListener("click", () => {
+      const wrapper = document.getElementById("envelopeWrapper");
+      if (!wrapper || wrapper.classList.contains("is-open")) return;
+
+      wrapper.classList.add("is-open");
+      if (GIFT_CONFIG.useCustomMusicTrack && GIFT_CONFIG.customMusicUrl.trim()) {
+        musicEngine.startCustomUrlTrack(GIFT_CONFIG.customMusicUrl.trim());
+      } else {
+        musicEngine.start(0);
+      }
+
+      setTimeout(() => {
+        switchScreen("celebration");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 1150);
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      switchScreen("envelope");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* =========================================================================
+       بناء محتوى التهنئة وكومة الصور والعداد والمحطات
+       ========================================================================= */
+    function renderCelebrationContent() {
+      const letterContainer = document.getElementById("birthdayLetterBody");
+      if (letterContainer) {
+        letterContainer.innerHTML = GIFT_CONFIG.letterParagraphs
+          .map((p) => `<p>${p}</p>`)
+          .join("");
+      }
+
+      const timelineContainer = document.getElementById("milestonesTimeline");
+      if (timelineContainer) {
+        const lineHtml = `<div class="absolute top-2 bottom-2 right-[13px] w-[2px] rounded-full" style="background: var(--card-border);"></div>`;
+        const itemsHtml = GIFT_CONFIG.milestones
+          .map(
+            (m) => `
+            <div class="relative">
+              <span
+                class="absolute -right-[25px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ring-white/70"
+                style="background: var(--accent-primary);"
+              ></span>
+              <div class="rounded-2xl p-4 shadow-2xs" style="background: var(--bg-primary); border: 1px solid var(--card-border);">
+                <span class="inline-block text-[11px] font-bold mb-1" style="color: var(--accent-primary);">
+                  ${m.date}
+                </span>
+                <h3 class="font-bold text-sm sm:text-base mb-1" style="color: var(--text-primary);">
+                  ${m.title}
+                </h3>
+                <p class="text-xs sm:text-[13px] leading-relaxed" style="color: var(--text-secondary);">
+                  ${m.text}
+                </p>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+        timelineContainer.innerHTML = lineHtml + itemsHtml;
+      }
+
+      const sinceEl = document.getElementById("friendshipSinceText");
+      if (sinceEl) sinceEl.textContent = GIFT_CONFIG.friendshipSinceLabel;
+    }
+
+    function renderPhotoStack() {
+      const container = document.getElementById("photoStackContainer");
+      if (!container) return;
+      const total = GIFT_CONFIG.photos.length;
+      const counterLabel = document.getElementById("photoCounterLabel");
+      if (counterLabel) counterLabel.textContent = `${state.currentPhotoIdx + 1} / ${total}`;
+
+      const accentHex = rgbOrHexToHex(getVar("--accent-primary")) || "#c95b7a";
+      const bgHex = rgbOrHexToHex(getVar("--bg-secondary")) || "#f9e8ed";
+      const textHex = rgbOrHexToHex(getVar("--text-primary")) || "#5e1b30";
+
+      container.innerHTML = "";
+      for (let offset = total - 1; offset >= 0; offset--) {
+        const idx = (state.currentPhotoIdx + offset) % total;
+        const photo = GIFT_CONFIG.photos[idx];
+        const card = document.createElement("div");
+        card.className = "photo-stack-card";
+
+        const rotation = offset === 0 ? 0 : offset % 2 === 1 ? -3.5 * offset : 3.2 * offset;
+        const scale = 1 - offset * 0.04;
+        const translateY = offset * 8;
+
+        card.style.zIndex = String(total - offset);
+        card.style.transform = `translateY(${translateY}px) rotate(${rotation}deg) scale(${scale})`;
+        card.style.opacity = offset > 3 ? "0" : String(1 - offset * 0.14);
+
+        const fallbackArtwork = makeFallbackArtwork(photo.caption, accentHex, bgHex, textHex);
+        const safeUrl = (photo.url || "").trim() || fallbackArtwork;
+
+        const imgEl = document.createElement("img");
+        imgEl.alt = photo.caption || "ذكرى جميلة";
+        imgEl.src = safeUrl;
+        imgEl.addEventListener("error", () => {
+          if (imgEl.src !== fallbackArtwork) {
+            imgEl.src = fallbackArtwork;
+          }
+        });
+
+        const captionBox = document.createElement("div");
+        captionBox.className = "absolute bottom-2.5 inset-x-3 text-center";
+        captionBox.innerHTML = `<span class="font-editorial text-sm font-bold text-slate-700">${photo.caption || ""}</span>`;
+
+        card.appendChild(imgEl);
+        card.appendChild(captionBox);
+
+        if (offset === 0) {
+          attachSwipeAndTap(card);
+        }
+
+        container.appendChild(card);
+      }
+    }
+
+    function advancePhoto(direction = 1) {
+      const topCard = document.querySelector(".photo-stack-card:last-child");
+      if (topCard) {
+        topCard.classList.add("swiping-out");
+      }
+      setTimeout(() => {
+        const total = GIFT_CONFIG.photos.length;
+        state.currentPhotoIdx = (state.currentPhotoIdx + direction + total) % total;
+        renderPhotoStack();
+      }, 240);
+    }
+
+    function attachSwipeAndTap(card) {
+      let startY = 0;
+      let startX = 0;
+      let moved = false;
+
+      card.addEventListener("pointerdown", (e) => {
+        startY = e.clientY;
+        startX = e.clientX;
+        moved = false;
+      });
+
+      card.addEventListener("pointermove", (e) => {
+        const dy = e.clientY - startY;
+        const dx = e.clientX - startX;
+        if (Math.abs(dy) > 8 || Math.abs(dx) > 8) {
+          moved = true;
+          card.style.transition = "none";
+          card.style.transform = `translate(${dx * 0.45}px, ${dy * 0.65}px) rotate(${dx * 0.04}deg)`;
+        }
+      });
+
+      card.addEventListener("pointerup", (e) => {
+        const dy = e.clientY - startY;
+        const dx = e.clientX - startX;
+        card.style.transition = "";
+        if (!moved || dy < -45 || Math.abs(dx) > 55) {
+          advancePhoto(1);
+        } else {
+          card.style.transform = "translateY(0) rotate(0deg) scale(1)";
+        }
+      });
+    }
+
+    document.getElementById("nextPhotoBtn").addEventListener("click", () => advancePhoto(1));
+    document.getElementById("prevPhotoBtn").addEventListener("click", () => advancePhoto(-1));
+
+    function updateLiveCounter() {
+      const start = new Date(GIFT_CONFIG.friendshipStartDate).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - (isNaN(start) ? now : start));
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById("countDays");
+      const hEl = document.getElementById("countHours");
+      const mEl = document.getElementById("countMinutes");
+      const sEl = document.getElementById("countSeconds");
+
+      if (dEl) dEl.textContent = String(days);
+      if (hEl) hEl.textContent = String(hours).padStart(2, "0");
+      if (mEl) mEl.textContent = String(minutes).padStart(2, "0");
+      if (sEl) sEl.textContent = String(seconds).padStart(2, "0");
+    }
+    setInterval(updateLiveCounter, 1000);
+    updateLiveCounter();
+
+    /* =========================================================================
+       بناء خيارات لوحة التخصيص ونسخ واستيراد GIFT_PATCH
+       ========================================================================= */
+    function buildStudioOptions() {
+      const paletteGrid = document.getElementById("paletteGrid");
+      paletteGrid.innerHTML = COLOR_PALETTES.map(
+        (p) => `
+        <button
+          type="button"
+          data-palette-id="${p.id}"
+          class="palette-option-btn p-2.5 rounded-xl border text-right transition flex flex-col gap-1.5 bg-white hover:border-rose-300"
+        >
+          <div class="flex items-center gap-1">
+            ${p.swatch.map((c) => `<span class="w-4 h-4 rounded-full border border-black/10" style="background:${c}"></span>`).join("")}
+          </div>
+          <span class="text-[11px] font-bold text-slate-800 leading-tight">${p.name}</span>
+        </button>
+      `
+      ).join("");
+
+      paletteGrid.querySelectorAll(".palette-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectPalette(btn.dataset.paletteId);
+          renderPhotoStack();
+        });
+      });
+
+      const effectsGrid = document.getElementById("effectsGrid");
+      effectsGrid.innerHTML = EFFECT_STYLES.map(
+        (ef) => `
+        <button
+          type="button"
+          data-effect-id="${ef.id}"
+          class="effect-option-btn p-2.5 rounded-xl border text-right transition flex items-center justify-between bg-white hover:border-rose-300"
+        >
+          <div>
+            <div class="text-xs font-bold text-slate-800">${ef.name}</div>
+            <div class="text-[10px] text-slate-500">${ef.desc}</div>
+          </div>
+          <span class="text-xl">${ef.icon}</span>
+        </button>
+      `
+      ).join("");
+
+      effectsGrid.querySelectorAll(".effect-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.effectId = btn.dataset.effectId;
+          syncParticleCount();
+          updateStudioActiveStates();
+        });
+      });
+
+      const envelopesGrid = document.getElementById("envelopesGrid");
+      envelopesGrid.innerHTML = ENVELOPE_DESIGNS.map(
+        (env) => `
+        <button
+          type="button"
+          data-envelope-id="${env.id}"
+          class="envelope-option-btn p-3 rounded-xl border text-right transition bg-white hover:border-rose-300"
+        >
+          <div class="text-xs font-bold text-slate-800">${env.name}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${env.desc}</div>
+        </button>
+      `
+      ).join("");
+
+      envelopesGrid.querySelectorAll(".envelope-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderEnvelopeArchitecture(btn.dataset.envelopeId);
+          if (state.currentScreen !== "envelope") {
+            switchScreen("envelope");
+          }
+        });
+      });
+
+      const sealsGrid = document.getElementById("sealsGrid");
+      sealsGrid.innerHTML = WAX_SEAL_DESIGNS.map(
+        (seal) => `
+        <button
+          type="button"
+          data-seal-id="${seal.id}"
+          class="seal-option-btn p-3 rounded-xl border text-center transition flex flex-col items-center gap-2 bg-white hover:border-rose-300"
+        >
+          <div
+            class="w-12 h-12 rounded-full flex items-center justify-center shadow-sm"
+            style="background: radial-gradient(circle at 30% 30%, var(--seal-highlight), var(--seal-base));"
+          >
+            <svg class="w-8 h-8" viewBox="0 0 48 48">${seal.svg}</svg>
+          </div>
+          <span class="text-[11px] font-bold text-slate-800 leading-tight">${seal.name}</span>
+        </button>
+      `
+      ).join("");
+
+      sealsGrid.querySelectorAll(".seal-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderWaxSealDesign(btn.dataset.sealId);
+          if (state.currentScreen !== "envelope") {
+            switchScreen("envelope");
+          }
+        });
+      });
+    }
+
+    function updateStudioActiveStates() {
+      document.querySelectorAll(".palette-option-btn").forEach((btn) => {
+        const active = btn.dataset.paletteId === state.paletteId;
+        btn.style.borderColor = active ? "#e11d48" : "#e2e8f0";
+        btn.style.background = active ? "#fff1f2" : "#ffffff";
+      });
+
+      document.querySelectorAll(".effect-option-btn").forEach((btn) => {
+        const active = btn.dataset.effectId === state.effectId;
+        btn.style.borderColor = active ? "#e11d48" : "#e2e8f0";
+        btn.style.background = active ? "#fff1f2" : "#ffffff";
+      });
+
+      document.querySelectorAll(".envelope-option-btn").forEach((btn) => {
+        const active = btn.dataset.envelopeId === state.envelopeId;
+        btn.style.borderColor = active ? "#e11d48" : "#e2e8f0";
+        btn.style.background = active ? "#fff1f2" : "#ffffff";
+      });
+
+      document.querySelectorAll(".seal-option-btn").forEach((btn) => {
+        const active = btn.dataset.sealId === state.sealId;
+        btn.style.borderColor = active ? "#e11d48" : "#e2e8f0";
+        btn.style.background = active ? "#fff1f2" : "#ffffff";
+      });
+    }
+
+    const studioDrawer = document.getElementById("studioDrawer");
+    const studioBackdrop = document.getElementById("studioBackdrop");
+
+    function toggleStudioDrawer(open) {
+      if (open) {
+        studioDrawer.classList.remove("-translate-x-full");
+        studioBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      } else {
+        studioDrawer.classList.add("-translate-x-full");
+        studioBackdrop.classList.add("opacity-0", "pointer-events-none");
+      }
+    }
+
+    document.getElementById("openStudioBtn").addEventListener("click", () => toggleStudioDrawer(true));
+    document.getElementById("closeStudioBtn").addEventListener("click", () => toggleStudioDrawer(false));
+    studioBackdrop.addEventListener("click", () => toggleStudioDrawer(false));
+
+    document.querySelectorAll(".studio-tab-btn").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.studioTab;
+        document.querySelectorAll(".studio-tab-btn").forEach((b) => {
+          const isTarget = b === tabBtn;
+          b.className = isTarget
+            ? "studio-tab-btn py-2.5 px-1 text-rose-700 border-b-2 border-rose-600 bg-rose-50/40"
+            : "studio-tab-btn py-2.5 px-1 text-slate-500 border-b-2 border-transparent hover:text-rose-700";
+        });
+        document.querySelectorAll(".studio-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    document.querySelectorAll(".screen-switch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchScreen(btn.dataset.previewScreen);
+      });
+    });
+
+    document.getElementById("densitySlider").addEventListener("input", (e) => {
+      state.effectDensity = Number(e.target.value);
+      const label = state.effectDensity < 20 ? "خفيفة" : state.effectDensity < 42 ? "متوسطة" : "كثيفة";
+      document.getElementById("densityLabel").textContent = label;
+      syncParticleCount();
+    });
+
+    document.getElementById("speedSlider").addEventListener("input", (e) => {
+      state.effectSpeed = Number(e.target.value);
+      const label = state.effectSpeed < 0.8 ? "بطيئة جداً" : state.effectSpeed <= 1.2 ? "هادئة" : "سريعة";
+      document.getElementById("speedLabel").textContent = label;
+    });
+
+    function buildGiftPatchObject() {
+      return {
+        GIFT_PATCH: {
+          style: {
+            paletteId: state.paletteId,
+            customColors: { ...state.customColors },
+            effectId: state.effectId,
+            effectDensity: state.effectDensity,
+            effectSpeed: state.effectSpeed,
+            envelopeId: state.envelopeId,
+            sealId: state.sealId,
+            fontMode: state.fontMode,
+            frameMode: state.frameMode,
+            animMode: state.animMode,
+            showSeconds: state.showSeconds,
+            showCounter: state.showCounter,
+            showTimeline: state.showTimeline,
+            showAudioBar: state.showAudioBar
+          },
+          content: {
+            password: GIFT_CONFIG.password,
+            recipientTitle: GIFT_CONFIG.recipientTitle,
+            envelopeCardPhrase: GIFT_CONFIG.envelopeCardPhrase,
+            friendshipStartDate: GIFT_CONFIG.friendshipStartDate,
+            friendshipSinceLabel: GIFT_CONFIG.friendshipSinceLabel,
+            customMusicUrl: GIFT_CONFIG.customMusicUrl,
+            customMusicTitle: GIFT_CONFIG.customMusicTitle,
+            useCustomMusicTrack: GIFT_CONFIG.useCustomMusicTrack,
+            letterParagraphs: [...GIFT_CONFIG.letterParagraphs],
+            photos: GIFT_CONFIG.photos.map((p) => ({ ...p })),
+            milestones: GIFT_CONFIG.milestones.map((m) => ({ ...m }))
+          }
+        }
+      };
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (_err) {
+        // تجاهل خطأ الحافظة في بعض البيئات المقيدة
+      }
+      document.body.removeChild(textarea);
+
+      const importBox = document.getElementById("importPatchTextarea");
+      if (importBox) {
+        importBox.value = text;
+      }
+
+      const toast = document.getElementById("copyToast");
+      if (toast) {
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 4000);
+      }
+    }
+
+    document.getElementById("copySelectionsBtn").addEventListener("click", () => {
+      const paletteName =
+        state.paletteId === "custom"
+          ? `ألوان مخصصة (${state.customColors["--bg-primary"]} / ${state.customColors["--envelope-body"]} / ${state.customColors["--seal-base"]})`
+          : (COLOR_PALETTES.find((p) => p.id === state.paletteId)?.name || state.paletteId);
+
+      const effectName = EFFECT_STYLES.find((e) => e.id === state.effectId)?.name || state.effectId;
+      const envName = ENVELOPE_DESIGNS.find((e) => e.id === state.envelopeId)?.name || state.envelopeId;
+      const sealName = WAX_SEAL_DESIGNS.find((s) => s.id === state.sealId)?.name || state.sealId;
+      const patchJson = JSON.stringify(buildGiftPatchObject(), null, 2);
+
+      const combined = [
+        "اختياراتي وتعديلي الكامل لهدية عيد ميلاد صديقتي:",
+        `• لوحة الألوان: ${paletteName}`,
+        `• شكل المؤثرات: ${effectName} (الكثافة: ${state.effectDensity}، السرعة: ${state.effectSpeed})`,
+        `• تصميم الظرف: ${envName}`,
+        `• شكل الختم: ${sealName}`,
+        `• كلمة السر: ${GIFT_CONFIG.password} | العنوان: ${GIFT_CONFIG.recipientTitle} | عبارة الظرف: ${GIFT_CONFIG.envelopeCardPhrase}`,
+        "--- GIFT_PATCH_JSON ---",
+        patchJson
+      ].join("\n");
+
+      copyTextToClipboard(combined);
+    });
+
+    function showImportStatus(msg, isSuccess) {
+      const el = document.getElementById("importStatusMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden", "text-emerald-700", "bg-emerald-50", "border", "border-emerald-200", "text-rose-700", "bg-rose-50", "border-rose-200");
+      if (isSuccess) {
+        el.classList.add("text-emerald-700", "bg-emerald-50", "border", "border-emerald-200");
+      } else {
+        el.classList.add("text-rose-700", "bg-rose-50", "border", "border-rose-200");
+      }
+    }
+
+    function applyPatchData(rawInput) {
+      const trimmed = (rawInput || "").trim();
+      if (!trimmed) {
+        showImportStatus("يرجى لصق كود التعديلات أو JSON أولاً.", false);
+        return;
+      }
+
+      const markerIndex = trimmed.indexOf("--- GIFT_PATCH_JSON ---");
+      const jsonCandidate = markerIndex >= 0 ? trimmed.slice(markerIndex + "--- GIFT_PATCH_JSON ---".length).trim() : trimmed;
+
+      const startBrace = jsonCandidate.indexOf("{");
+      const endBrace = jsonCandidate.lastIndexOf("}");
+      if (startBrace === -1 || endBrace === -1 || endBrace <= startBrace) {
+        showImportStatus("لم يتم العثور على بنية JSON صالحة في النص الملصق.", false);
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(jsonCandidate.slice(startBrace, endBrace + 1));
+        const patch = parsed.GIFT_PATCH || parsed;
+
+        if (patch.style) {
+          const st = patch.style;
+          if (st.paletteId && st.paletteId !== "custom") {
+            selectPalette(st.paletteId);
+          }
+          if (st.customColors && typeof st.customColors === "object") {
+            state.paletteId = st.paletteId || "custom";
+            applyColorVars(st.customColors);
+          }
+          if (st.effectId) {
+            state.effectId = st.effectId;
+            syncParticleCount();
+          }
+          if (typeof st.effectDensity === "number") {
+            state.effectDensity = Math.min(65, Math.max(10, st.effectDensity));
+            document.getElementById("densitySlider").value = String(state.effectDensity);
+          }
+          if (typeof st.effectSpeed === "number") {
+            state.effectSpeed = Math.min(2.0, Math.max(0.4, st.effectSpeed));
+            document.getElementById("speedSlider").value = String(state.effectSpeed);
+          }
+          if (st.envelopeId) renderEnvelopeArchitecture(st.envelopeId);
+          if (st.sealId) renderWaxSealDesign(st.sealId);
+          if (st.fontMode) state.fontMode = st.fontMode;
+          if (st.frameMode) state.frameMode = st.frameMode;
+          if (st.animMode) state.animMode = st.animMode;
+          if (typeof st.showSeconds === "boolean") state.showSeconds = st.showSeconds;
+          if (typeof st.showCounter === "boolean") state.showCounter = st.showCounter;
+          if (typeof st.showTimeline === "boolean") state.showTimeline = st.showTimeline;
+          if (typeof st.showAudioBar === "boolean") state.showAudioBar = st.showAudioBar;
+        }
+
+        if (patch.content) {
+          const ct = patch.content;
+          if (typeof ct.password === "string" && ct.password.trim()) GIFT_CONFIG.password = ct.password.trim();
+          if (typeof ct.recipientTitle === "string") GIFT_CONFIG.recipientTitle = ct.recipientTitle;
+          if (typeof ct.envelopeCardPhrase === "string") GIFT_CONFIG.envelopeCardPhrase = ct.envelopeCardPhrase;
+          if (typeof ct.friendshipStartDate === "string") GIFT_CONFIG.friendshipStartDate = ct.friendshipStartDate;
+          if (typeof ct.friendshipSinceLabel === "string") GIFT_CONFIG.friendshipSinceLabel = ct.friendshipSinceLabel;
+          if (typeof ct.customMusicUrl === "string") GIFT_CONFIG.customMusicUrl = ct.customMusicUrl.trim();
+          if (typeof ct.customMusicTitle === "string") GIFT_CONFIG.customMusicTitle = ct.customMusicTitle;
+          if (typeof ct.useCustomMusicTrack === "boolean") GIFT_CONFIG.useCustomMusicTrack = ct.useCustomMusicTrack;
+          if (Array.isArray(ct.letterParagraphs) && ct.letterParagraphs.length) {
+            GIFT_CONFIG.letterParagraphs = ct.letterParagraphs.map(String);
+          }
+          if (Array.isArray(ct.photos) && ct.photos.length) {
+            GIFT_CONFIG.photos = ct.photos.map((p) => ({
+              url: String(p.url || ""),
+              caption: String(p.caption || "")
+            }));
+            state.currentPhotoIdx = 0;
+          }
+          if (Array.isArray(ct.milestones) && ct.milestones.length) {
+            GIFT_CONFIG.milestones = ct.milestones.map((m) => ({
+              date: String(m.date || ""),
+              title: String(m.title || ""),
+              text: String(m.text || "")
+            }));
+          }
+        }
+
+        applyExtraCustomizations();
+        renderCelebrationContent();
+        renderPhotoStack();
+        syncContentEditorInputs();
+        updateStudioActiveStates();
+        showImportStatus("تم تطبيق جميع التعديلات والاختيارات على الصفحة بنجاح ✓", true);
+      } catch (_err) {
+        showImportStatus("تعذر قراءة الكود، تأكدي من نسخ النص كاملاً دون اقتطاع.", false);
+      }
+    }
+
+    document.getElementById("applyImportedPatchBtn").addEventListener("click", () => {
+      const raw = document.getElementById("importPatchTextarea").value;
+      applyPatchData(raw);
+    });
+
+    document.getElementById("audioPlayPauseBtn").addEventListener("click", () => {
+      musicEngine.toggle();
+    });
+
+    document.querySelectorAll(".track-pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        musicEngine.start(Number(btn.dataset.trackIndex));
+      });
+    });
+
+    /* =========================================================================
+       التهيئة الأولية عند التحميل
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      buildStudioOptions();
+      bindGranularPickers();
+      bindContentAndExtraListeners();
+      document.getElementById("densitySlider").value = String(state.effectDensity);
+      document.getElementById("speedSlider").value = String(state.effectSpeed);
+      document.getElementById("densityLabel").textContent = "متوسطة";
+      document.getElementById("speedLabel").textContent = "هادئة";
+      applyColorVars(state.customColors);
+      renderEnvelopeArchitecture(state.envelopeId);
+      renderWaxSealDesign(state.sealId);
+      renderCelebrationContent();
+      renderPhotoStack();
+      syncContentEditorInputs();
+      applyExtraCustomizations();
+      updateAudioUI();
+      switchScreen("password");
+    });
+  </script>
+</body>
+</html>
+```
